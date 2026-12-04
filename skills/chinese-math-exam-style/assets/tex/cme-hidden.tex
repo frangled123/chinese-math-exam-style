@@ -1,0 +1,409 @@
+% SPDX-License-Identifier: MIT
+% Copyright (c) 2026 Fred Cheung
+% Portable edition of Fred Cheung's NHSML hidden-line interface.
+% The external lua-tikz3dtools package supplies Vector and Matrix.
+\RequirePackage{iftex}
+\RequireLuaTeX
+\RequirePackage{cme-figure}
+\RequirePackage{lua-tikz3dtools}
+\directlua{
+  local module = kpse.find_file("tikz3d-hidden-lines.lua", "lua")
+  assert(module, "Cannot locate tikz3d-hidden-lines.lua. Set LUAINPUTS to the skill's assets/lua directory and retain the default search path.")
+  HiddenLineThreeD = dofile(module)
+}
+
+\makeatletter
+
+\ExplSyntaxOn
+\cs_new_protected:Npn \hidden_line_set_keys:nn #1#2
+  {
+    \tl_set:Nn \l_tmpa_tl {#2}
+    \tl_trim_spaces:N \l_tmpa_tl
+    \tl_put_left:Nn \l_tmpa_tl {#1,}
+    \exp_args:NV \pgfkeys \l_tmpa_tl
+  }
+\cs_new_eq:NN \HiddenLineSetKeys \hidden_line_set_keys:nn
+\ExplSyntaxOff
+
+\pgfkeys{
+  /hidden line 3d/.is family,
+  /hidden line 3d/.cd,
+  view/.store in=\HL@view,
+  azimuth/.store in=\HL@azimuth,
+  elevation/.store in=\HL@elevation,
+  roll/.store in=\HL@roll,
+  scale/.store in=\HL@scale,
+  recede angle/.store in=\HL@recedeangle,
+  recede scale/.store in=\HL@recedescale,
+  depth sign/.store in=\HL@depthsign,
+  screen x/.store in=\HL@screenx,
+  screen y/.store in=\HL@screeny,
+  depth vector/.store in=\HL@depthvector,
+  visible style/.store in=\HL@visiblestyle,
+  hidden style/.store in=\HL@hiddenstyle,
+  face style/.store in=\HL@facestyle,
+  coordinate prefix/.store in=\HL@coordinateprefix,
+  geometry epsilon/.store in=\HL@geometryepsilon,
+  depth epsilon/.store in=\HL@depthepsilon,
+  parameter epsilon/.store in=\HL@parameterepsilon,
+}
+
+\NewDocumentCommand{\HiddenLineSetup}{O{}}{%
+  \HiddenLineSetKeys{/hidden line 3d/.cd,
+    view=isometric,
+    azimuth=45,
+    elevation=30,
+    roll=0,
+    scale=1,
+    recede angle=45,
+    recede scale=0.5,
+    depth sign=-1,
+    screen x={1,0,0},
+    screen y={0,0,1},
+    depth vector={0,-1,0},
+    visible style={draw=black,line width=0.8pt},
+    hidden style={draw=black,densely dashed,line width=0.4pt},
+    face style={},
+    coordinate prefix=hl-,
+    geometry epsilon=1e-8,
+    depth epsilon=1e-7,
+    parameter epsilon=1e-9}{#1}%
+  \directlua{
+    HiddenLineThreeD.begin_scene{
+      view = "\luaescapestring{\HL@view}",
+      azimuth = tonumber("\luaescapestring{\HL@azimuth}"),
+      elevation = tonumber("\luaescapestring{\HL@elevation}"),
+      roll = tonumber("\luaescapestring{\HL@roll}"),
+      scale = tonumber("\luaescapestring{\HL@scale}"),
+      recede_angle = tonumber("\luaescapestring{\HL@recedeangle}"),
+      recede_scale = tonumber("\luaescapestring{\HL@recedescale}"),
+      depth_sign = tonumber("\luaescapestring{\HL@depthsign}"),
+      screen_x = "\luaescapestring{\HL@screenx}",
+      screen_y = "\luaescapestring{\HL@screeny}",
+      depth_vector = "\luaescapestring{\HL@depthvector}",
+      visible_style = "\luaescapestring{\HL@visiblestyle}",
+      hidden_style = "\luaescapestring{\HL@hiddenstyle}",
+      face_style = "\luaescapestring{\HL@facestyle}",
+      coordinate_prefix = "\luaescapestring{\HL@coordinateprefix}",
+      geometry_epsilon = tonumber("\luaescapestring{\HL@geometryepsilon}"),
+      depth_epsilon = tonumber("\luaescapestring{\HL@depthepsilon}"),
+      parameter_epsilon = tonumber("\luaescapestring{\HL@parameterepsilon}"),
+    }
+  }%
+}
+
+\NewDocumentCommand{\HiddenLineVertex}{m m}{%
+  \directlua{HiddenLineThreeD.add_vertex(
+    "\luaescapestring{#1}", "\luaescapestring{#2}")}%
+}
+
+\NewDocumentCommand{\HiddenLineFace}{O{} m}{%
+  \directlua{HiddenLineThreeD.add_face(
+    "\luaescapestring{#2}", "\luaescapestring{#1}", true, true)}%
+}
+
+\NewDocumentCommand{\HiddenLineOccluder}{O{} m}{%
+  \directlua{HiddenLineThreeD.add_face(
+    "\luaescapestring{#2}", "\luaescapestring{#1}", false, true)}%
+}
+
+\NewDocumentCommand{\HiddenLineEdge}{O{} O{} m m}{%
+  \directlua{HiddenLineThreeD.add_edge(
+    "\luaescapestring{#3}", "\luaescapestring{#4}",
+    "\luaescapestring{#1}", "\luaescapestring{#2}")}%
+}
+
+\NewDocumentCommand{\HiddenLineRender}{}{%
+  \directlua{HiddenLineThreeD.render()}%
+}
+
+\NewDocumentCommand{\HiddenLineLabel}{O{} m m}{%
+  \node[cme label,#1] at (\HL@coordinateprefix#2) {#3};%
+}
+
+\NewDocumentCommand{\HiddenLineMark}{O{fill=black} m}{%
+  \fill[#1] (\HL@coordinateprefix#2) circle[radius=0.045];%
+}
+
+\pgfkeys{
+  /hidden line 3d/surface/.is family,
+  /hidden line 3d/surface/.cd,
+  u min/.store in=\HL@surfaceumin,
+  u max/.store in=\HL@surfaceumax,
+  u samples/.store in=\HL@surfaceusamples,
+  u periodic/.store in=\HL@surfaceuperiodic,
+  v min/.store in=\HL@surfacevmin,
+  v max/.store in=\HL@surfacevmax,
+  v samples/.store in=\HL@surfacevsamples,
+  v periodic/.store in=\HL@surfacevperiodic,
+  style/.store in=\HL@surfacestyle,
+  draw mesh/.store in=\HL@surfacedrawmesh,
+  mesh visible style/.store in=\HL@surfacemeshvisible,
+  mesh hidden style/.store in=\HL@surfacemeshhidden,
+}
+
+\NewDocumentCommand{\HiddenLineSurface}{O{} m}{%
+  \HiddenLineSetKeys{/hidden line 3d/surface/.cd,
+    u min=0,
+    u max=6.283185307179586,
+    u samples=24,
+    u periodic=false,
+    v min=0,
+    v max=1,
+    v samples=12,
+    v periodic=false,
+    style={},
+    draw mesh=false,
+    mesh visible style={draw=black!35,line width=0.25pt},
+    mesh hidden style={draw=black!35,densely dashed,line width=0.25pt}}{#1}%
+  \directlua{
+    HiddenLineThreeD.add_parametric_surface(
+      "\luaescapestring{#2}",
+      {
+        u_min = tonumber("\luaescapestring{\HL@surfaceumin}"),
+        u_max = tonumber("\luaescapestring{\HL@surfaceumax}"),
+        u_samples = tonumber("\luaescapestring{\HL@surfaceusamples}"),
+        u_periodic = "\luaescapestring{\HL@surfaceuperiodic}",
+        v_min = tonumber("\luaescapestring{\HL@surfacevmin}"),
+        v_max = tonumber("\luaescapestring{\HL@surfacevmax}"),
+        v_samples = tonumber("\luaescapestring{\HL@surfacevsamples}"),
+        v_periodic = "\luaescapestring{\HL@surfacevperiodic}",
+        style = "\luaescapestring{\HL@surfacestyle}",
+        draw_mesh = "\luaescapestring{\HL@surfacedrawmesh}",
+        mesh_visible_style = "\luaescapestring{\HL@surfacemeshvisible}",
+        mesh_hidden_style = "\luaescapestring{\HL@surfacemeshhidden}",
+      })
+  }%
+}
+
+\pgfkeys{
+  /hidden line 3d/curve/.is family,
+  /hidden line 3d/curve/.cd,
+  min/.store in=\HL@curvemin,
+  max/.store in=\HL@curvemax,
+  samples/.store in=\HL@curvesamples,
+  closed/.store in=\HL@curveclosed,
+  visible style/.store in=\HL@curvevisible,
+  hidden style/.store in=\HL@curvehidden,
+}
+
+\NewDocumentCommand{\HiddenLineCurve}{O{} m}{%
+  \HiddenLineSetKeys{/hidden line 3d/curve/.cd,
+    min=0,
+    max=1,
+    samples=64,
+    closed=false,
+    visible style={},
+    hidden style={}}{#1}%
+  \directlua{
+    HiddenLineThreeD.add_parametric_curve(
+      "\luaescapestring{#2}",
+      {
+        u_min = tonumber("\luaescapestring{\HL@curvemin}"),
+        u_max = tonumber("\luaescapestring{\HL@curvemax}"),
+        samples = tonumber("\luaescapestring{\HL@curvesamples}"),
+        closed = "\luaescapestring{\HL@curveclosed}",
+        visible_style = "\luaescapestring{\HL@curvevisible}",
+        hidden_style = "\luaescapestring{\HL@curvehidden}",
+      })
+  }%
+}
+
+\pgfkeys{
+  /hidden line 3d/surface silhouette/.is family,
+  /hidden line 3d/surface silhouette/.cd,
+  u min/.store in=\HL@silhouetteumin,
+  u max/.store in=\HL@silhouetteumax,
+  u periodic/.store in=\HL@silhouetteuperiodic,
+  v min/.store in=\HL@silhouettevmin,
+  v max/.store in=\HL@silhouettevmax,
+  samples/.store in=\HL@silhouettesamples,
+  root samples/.store in=\HL@silhouetterootsamples,
+  derivative epsilon/.store in=\HL@silhouettederivativeepsilon,
+  root tolerance/.store in=\HL@silhouetteroottolerance,
+  visible style/.store in=\HL@silhouettevisible,
+  hidden style/.store in=\HL@silhouettehidden,
+  section v/.store in=\HL@silhouettesectionv,
+  section samples/.store in=\HL@silhouettesectionsamples,
+  section visible style/.store in=\HL@silhouettesectionvisible,
+  section hidden style/.store in=\HL@silhouettesectionhidden,
+}
+
+% Numerically derive the two apparent-contour branches of a parametric side
+% surface from the current parallel-projection direction.  Unlike a pair of
+% fixed-u generators, these curves remain tangent to the projected v-boundary
+% curves when either the view or the surface parameters change.
+\NewDocumentCommand{\HiddenLineSurfaceSilhouette}{O{} m}{%
+  \HiddenLineSetKeys{/hidden line 3d/surface silhouette/.cd,
+    u min=0,
+    u max=6.283185307179586,
+    u periodic=true,
+    v min=0,
+    v max=1,
+    samples=48,
+    root samples=144,
+    derivative epsilon=1e-5,
+    root tolerance=1e-10,
+    visible style={},
+    hidden style={},
+    section v={},
+    section samples=96,
+    section visible style={},
+    section hidden style={}}{#1}%
+  \directlua{
+    HiddenLineThreeD.add_parametric_surface_silhouette(
+      "\luaescapestring{#2}",
+      {
+        u_min = tonumber("\luaescapestring{\HL@silhouetteumin}"),
+        u_max = tonumber("\luaescapestring{\HL@silhouetteumax}"),
+        u_periodic = "\luaescapestring{\HL@silhouetteuperiodic}",
+        v_min = tonumber("\luaescapestring{\HL@silhouettevmin}"),
+        v_max = tonumber("\luaescapestring{\HL@silhouettevmax}"),
+        samples = tonumber("\luaescapestring{\HL@silhouettesamples}"),
+        root_samples = tonumber("\luaescapestring{\HL@silhouetterootsamples}"),
+        derivative_epsilon =
+          tonumber("\luaescapestring{\HL@silhouettederivativeepsilon}"),
+        root_tolerance =
+          tonumber("\luaescapestring{\HL@silhouetteroottolerance}"),
+        visible_style = "\luaescapestring{\HL@silhouettevisible}",
+        hidden_style = "\luaescapestring{\HL@silhouettehidden}",
+        section_v = tonumber("\luaescapestring{\HL@silhouettesectionv}"),
+        section_samples =
+          tonumber("\luaescapestring{\HL@silhouettesectionsamples}"),
+        section_visible_style =
+          "\luaescapestring{\HL@silhouettesectionvisible}",
+        section_hidden_style =
+          "\luaescapestring{\HL@silhouettesectionhidden}",
+      })
+  }%
+}
+
+\pgfkeys{
+  /hidden line 3d/revolved solid/.is family,
+  /hidden line 3d/revolved solid/.cd,
+  center x/.store in=\HL@revcenterx,
+  center y/.store in=\HL@revcentery,
+  z bottom/.store in=\HL@revzbottom,
+  z top/.store in=\HL@revztop,
+  radius bottom/.store in=\HL@revradiusbottom,
+  radius top/.store in=\HL@revradiustop,
+  samples/.store in=\HL@revsamples,
+  draw bottom rim/.store in=\HL@revdrawbottomrim,
+  draw top rim/.store in=\HL@revdrawtoprim,
+  draw silhouette/.store in=\HL@revdrawsilhouette,
+  surface style/.store in=\HL@revsurfacestyle,
+  bottom visible style/.store in=\HL@revbottomvisible,
+  bottom hidden style/.store in=\HL@revbottomhidden,
+  top visible style/.store in=\HL@revtopvisible,
+  top hidden style/.store in=\HL@revtophidden,
+  silhouette visible style/.store in=\HL@revsilhouettevisible,
+  silhouette hidden style/.store in=\HL@revsilhouettehidden,
+  name prefix/.store in=\HL@revnameprefix,
+  left bottom/.store in=\HL@revleftbottom,
+  right bottom/.store in=\HL@revrightbottom,
+  left top/.store in=\HL@revlefttop,
+  right top/.store in=\HL@revrighttop,
+}
+
+% A cylinder, cone, or frustum whose rotation axis is parallel to the z axis.
+% Lua builds the side occluder and complete rims, then derives the two lateral
+% silhouette generators from the current parallel-projection direction.
+\NewDocumentCommand{\HiddenLineRevolvedSolid}{O{}}{%
+  \HiddenLineSetKeys{/hidden line 3d/revolved solid/.cd,
+    center x=0,
+    center y=0,
+    z bottom=0,
+    z top=1,
+    radius bottom=1,
+    radius top=1,
+    samples=96,
+    draw bottom rim=true,
+    draw top rim=true,
+    draw silhouette=true,
+    surface style={},
+    bottom visible style={},
+    bottom hidden style={},
+    top visible style={},
+    top hidden style={},
+    silhouette visible style={},
+    silhouette hidden style={},
+    name prefix={},
+    left bottom={},
+    right bottom={},
+    left top={},
+    right top={}}{#1}%
+  \directlua{
+    HiddenLineThreeD.add_revolved_solid{
+      center_x = tonumber("\luaescapestring{\HL@revcenterx}"),
+      center_y = tonumber("\luaescapestring{\HL@revcentery}"),
+      z_bottom = tonumber("\luaescapestring{\HL@revzbottom}"),
+      z_top = tonumber("\luaescapestring{\HL@revztop}"),
+      radius_bottom = tonumber("\luaescapestring{\HL@revradiusbottom}"),
+      radius_top = tonumber("\luaescapestring{\HL@revradiustop}"),
+      samples = tonumber("\luaescapestring{\HL@revsamples}"),
+      draw_bottom_rim = "\luaescapestring{\HL@revdrawbottomrim}",
+      draw_top_rim = "\luaescapestring{\HL@revdrawtoprim}",
+      draw_silhouette = "\luaescapestring{\HL@revdrawsilhouette}",
+      surface_style = "\luaescapestring{\HL@revsurfacestyle}",
+      bottom_visible_style = "\luaescapestring{\HL@revbottomvisible}",
+      bottom_hidden_style = "\luaescapestring{\HL@revbottomhidden}",
+      top_visible_style = "\luaescapestring{\HL@revtopvisible}",
+      top_hidden_style = "\luaescapestring{\HL@revtophidden}",
+      silhouette_visible_style = "\luaescapestring{\HL@revsilhouettevisible}",
+      silhouette_hidden_style = "\luaescapestring{\HL@revsilhouettehidden}",
+      name_prefix = "\luaescapestring{\HL@revnameprefix}",
+      left_bottom_name = "\luaescapestring{\HL@revleftbottom}",
+      right_bottom_name = "\luaescapestring{\HL@revrightbottom}",
+      left_top_name = "\luaescapestring{\HL@revlefttop}",
+      right_top_name = "\luaescapestring{\HL@revrighttop}",
+    }
+  }%
+}
+
+\pgfkeys{
+  /hidden line 3d/revolved vertex/.is family,
+  /hidden line 3d/revolved vertex/.cd,
+  center x/.store in=\HL@revvertexcenterx,
+  center y/.store in=\HL@revvertexcentery,
+  z/.store in=\HL@revvertexz,
+  radius/.store in=\HL@revvertexradius,
+  angle/.store in=\HL@revvertexangle,
+}
+
+% Add a named point on a horizontal circular section; angle is in radians.
+\NewDocumentCommand{\HiddenLineRevolvedVertex}{O{} m}{%
+  \HiddenLineSetKeys{/hidden line 3d/revolved vertex/.cd,
+    center x=0,
+    center y=0,
+    z=0,
+    radius=1,
+    angle=0}{#1}%
+  \directlua{
+    HiddenLineThreeD.add_revolved_vertex(
+      "\luaescapestring{#2}",
+      {
+        center_x = tonumber("\luaescapestring{\HL@revvertexcenterx}"),
+        center_y = tonumber("\luaescapestring{\HL@revvertexcentery}"),
+        z = tonumber("\luaescapestring{\HL@revvertexz}"),
+        radius = tonumber("\luaescapestring{\HL@revvertexradius}"),
+        angle = tonumber("\luaescapestring{\HL@revvertexangle}"),
+      })
+  }%
+}
+
+% Short aliases for diagrams with many vertices and faces.
+\let\HLSetup\HiddenLineSetup
+\let\HLVertex\HiddenLineVertex
+\let\HLFace\HiddenLineFace
+\let\HLOccluder\HiddenLineOccluder
+\let\HLEdge\HiddenLineEdge
+\let\HLSurface\HiddenLineSurface
+\let\HLCurve\HiddenLineCurve
+\let\HLSurfaceSilhouette\HiddenLineSurfaceSilhouette
+\let\HLRevolvedSolid\HiddenLineRevolvedSolid
+\let\HLRevolvedVertex\HiddenLineRevolvedVertex
+\let\HLRender\HiddenLineRender
+\let\HLLabel\HiddenLineLabel
+\let\HLMark\HiddenLineMark
+
+\makeatother

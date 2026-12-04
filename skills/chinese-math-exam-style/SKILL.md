@@ -1,0 +1,38 @@
+---
+name: chinese-math-exam-style
+description: 排版中文中学数学试卷、解答和讲义，用 LaTeX 绘制可编辑的平面、函数与立体几何图，或校核已有 PDF 的数学符号、标签和遮挡。适用于中文数学考试印刷风格、图形选项和单题配图。
+license: MIT
+---
+
+# 中国数学考试排版与绘图
+
+按用户提供的题面、题型和目的选择入口。所有路径均相对此技能目录。新稿保存在用户的项目中，编译脚本会从所在技能目录加载样式与三维模块。
+
+**数学波浪关系默认写 `\sim*`，只有几何相似才写 `\sim`。** 等价关系、概率分布和渐近关系均用带星号的普通波浪号。题干、选项、解答和独立图内采用同一写法。
+
+| 当前工作 | 使用方法 |
+| --- | --- |
+| 排一份试卷或解答册 | 从 `assets/examples/exam.tex` 或 `solutions.tex` 取版式。对照[排版与符号](references/typography.md)保留题号、填空、选项及每问的作答对象，分别生成学生用卷和解答。 |
+| 给已有讲义统一记号或插图 | 保留原文档类、标题和页面设置，接入 `cme-math`，参看 `assets/examples/handout.tex`。需要图时按原尺寸嵌入生成的 PDF。 |
+| 画平面几何、函数或图形选项 | 读[平面配图与标签](references/plane-geometry.md)，从 `plane.tex`、`function.tex` 或 `option-a.tex` 选接近的模型。把题设中的几何关系落实为坐标或构造，再设定显示范围和标签。 |
+| 画多面体或回转体 | 读[立体几何与消隐](references/solid-geometry.md)。输入三维点、遮挡面和边，选择投影，按深度自动拆分虚实。圆锥例中的 22° 是一次视角选择。 |
+| 核对实印效果 | 对照[成品核验](references/print-checks.md)检查独立图与嵌入后的题页。以 PDF/SVG 的实际字形、图线和相互位置作为依据。 |
+
+试排使用 Python 3.9+、带中文组件的 TeX Live 或 MacTeX 和 Poppler。[完整的工具与字体清单](references/dependencies.md)
+
+例题文件均在 `assets/examples/`。新建样例项目时，将 `SKILL` 指向当前 `SKILL.md` 所在目录，在终端运行以下命令。
+
+```sh
+python3 "$SKILL/scripts/build.py" init 我的试排
+python3 "$SKILL/scripts/build.py" samples 我的试排
+python3 "$SKILL/scripts/check.py" 我的试排/out
+```
+
+只编当前任务需要的稿件时可直接处理已有源文件。三维图首行写 `% !TeX program = lualatex`，平面图和试卷默认 XeLaTeX。`-I` 指向已经编好的配图目录。
+
+```sh
+python3 "$SKILL/scripts/build.py" tex 图.tex --svg -o 成品/图件
+python3 "$SKILL/scripts/build.py" tex 试卷.tex -I 成品/图件 -o 成品
+```
+
+题设允许一般位置时，选能看出一般性的构型；题设给出的等长、垂直、相切和对称要准确体现。题图只展示作答前已知的构造，解答需要的辅助线另放解图。提交前同时核对题面、选项、图内记号和最终页面；发现会改变题意的歧义时保留原文并指出需要厘清的条件。

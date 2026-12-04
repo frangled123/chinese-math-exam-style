@@ -1,0 +1,41 @@
+% SPDX-License-Identifier: MIT
+\NeedsTeXFormat{LaTeX2e}[2021-06-01]
+\ProvidesPackage{cme-exam}[2026/12/03 Chinese mathematics exam layout]
+\@ifclassloaded{exam-zh}{}{\PackageError{cme-exam}{Use the exam-zh class}
+  {In a handout, load cme-math instead.}\endinput}
+\examsetup{font=termes,math-font=xits}
+\RequirePackage{cme-math}
+\RequirePackage{graphicx}
+\RequirePackage{needspace}
+\AtEndPreamble{\geometry{a4paper,margin=22mm,headheight=15pt,headsep=7mm,footskip=10mm}}
+\fancypagestyle{cme}{%
+  \fancyhf{}\fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}}
+\AddToHook{begindocument/end}{\pagestyle{cme}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\NewDocumentCommand{\CMEtitle}{m}{%
+  \par{\centering\LARGE\bfseries #1\par}\vspace{.55\baselineskip}}
+\NewDocumentCommand{\CMEsection}{m}{%
+  \par\addvspace{.75\baselineskip}\Needspace{4\baselineskip}%
+  {\large\bfseries #1\par}\nobreak}
+
+% Keep a short question with its options or figure. A question longer than
+% one printable page is unboxed so TeX can break it between paragraphs.
+\newsavebox{\CME@questionbox}
+\NewDocumentEnvironment{CMEquestion}{m}{%
+  \par\addvspace{.4\baselineskip}%
+  \setbox\CME@questionbox=\vbox\bgroup
+  \hsize=\linewidth\parindent=0pt
+  \noindent\textbf{#1．}\ignorespaces
+}{%
+  \par\egroup
+  \ifdim\dimexpr\ht\CME@questionbox+\dp\CME@questionbox\relax<\textheight
+    \Needspace{\dimexpr\ht\CME@questionbox+\dp\CME@questionbox\relax}%
+    \nointerlineskip\box\CME@questionbox
+  \else
+    \unvbox\CME@questionbox
+  \fi\par}
+\endinput

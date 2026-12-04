@@ -1,0 +1,39 @@
+% SPDX-License-Identifier: MIT
+\documentclass[11pt,border=3pt]{standalone}
+\usepackage{cme-figure}
+
+\begin{document}
+\begin{tikzpicture}[x=0.88cm,y=0.88cm]
+  % f(x)=x+1 on [-2,1), f(x)=2-x on [1,3].
+  \draw[cme auxiliary] (-2,0) -- (-2,-1);
+  \draw[cme auxiliary] (1,0) -- (1,2);
+  \draw[cme auxiliary] (0,2) -- (1,2);
+  \draw[cme auxiliary] (3,0) -- (3,-1);
+
+  \draw[cme axis] (-2.65,0) -- (3.62,0);
+  \draw[cme axis] (0,-1.63) -- (0,2.61);
+  \node[cme label,right=2pt] at (3.62,0) {$x$};
+  \node[cme label,above=2pt] at (0,2.61) {$y$};
+  \node[cme label,below left=1.4pt] at (0,0) {$O$};
+
+  \foreach \tick in {-2,1,3} {
+    \draw[line width=0.4pt] (\tick,0) -- ++(0,1.5pt);
+  }
+  \node[cme label,above=2.2pt] at (-2,0) {$-2$};
+  \node[cme label,below=2.2pt] at (1,0) {$1$};
+  \node[cme label,above=2.2pt] at (3,0) {$3$};
+  \foreach \tick in {-1,1,2} {
+    \draw[line width=0.4pt] (0,\tick) -- ++(-1.5pt,0);
+  }
+  \node[cme label,left=3.8pt] at (0,-1) {$-1$};
+  \node[cme label,left=3.8pt] at (0,1) {$1$};
+  \node[cme label,left=3.8pt] at (0,2) {$2$};
+
+  \draw[cme main] (-2,-1) -- (1,2);
+  \draw[cme main] (1,1) -- (3,-1);
+  \foreach \point in {(-2,-1),(1,1),(3,-1)} {
+    \fill \point circle[radius=1.6pt];
+  }
+  \draw[line width=0.65pt,fill=white] (1,2) circle[radius=2.0pt];
+\end{tikzpicture}
+\end{document}

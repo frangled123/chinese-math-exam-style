@@ -1,0 +1,30 @@
+% !TEX program = xelatex
+\documentclass[a4paper,11pt,fontset=fandol]{ctexart}
+% 讲义原有的文档类、标题和页边距由本文件决定。
+\usepackage[margin=27mm]{geometry}
+\usepackage{cme-math}
+\usepackage{graphicx}
+\ctexset{section={format=\raggedright\LARGE\bfseries}}
+\begin{document}
+\section*{从端点读出分段函数的值域}
+设函数
+\[
+ f(x)=
+ \begin{cases}
+   x+1, & -2\leqslant x<1,\\
+   2-x, & 1\leqslant x\leqslant3\text{．}
+ \end{cases}
+\]
+两条线段在 $x=1$ 处的端点高度不同．求值域时，须分别判断每段能取到哪些函数值．
+\begin{center}\includegraphics{function.pdf}\end{center}
+\subsection*{分别考察两段}
+第一段从 $(-2,-1)$ 单调上升，右端的 $(1,2)$ 是空心点，得到 $[-1,2)$．
+第二段从 $(1,1)$ 单调下降到 $(3,-1)$，两端都取到，得到 $[-1,1]$．
+两段值域的并集为 $[-1,2)$．
+\subsection*{在图上核对}
+沿着直线 $x=1$ 读图，实心点给出 $f(1)=1$．要判断 $2$ 能否成为函数值，
+还要看整条水平直线 $y=2$．第一段缺少右端点，第二段最高为 $1$，因此两段都取不到 $2$．
+
+\medskip
+\noindent\textbf{练习}\quad 求方程 $f(x)=0$ 的全部解，并在图上指出它们对应的交点．
+\end{document}

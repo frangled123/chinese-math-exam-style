@@ -1,0 +1,21 @@
+% SPDX-License-Identifier: MIT
+\NeedsTeXFormat{LaTeX2e}[2021-06-01]
+\ProvidesPackage{cme-figure}[2026/12/03 Mathematical diagram styles]
+\ifdefined\ctexset\else
+  \RequirePackage[scheme=plain,fontset=fandol]{ctex}
+\fi
+\@ifclassloaded{standalone}{%
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,
+    ItalicFont=*-italic,BoldFont=*-bold,BoldItalicFont=*-bolditalic]
+}{}
+\RequirePackage{cme-math}
+\RequirePackage{tikz}
+\usetikzlibrary{calc,angles,quotes,arrows.meta}
+\tikzset{
+  cme main/.style={line width=.8pt},
+  cme auxiliary/.style={line width=.4pt,dash pattern=on 2.4pt off 2pt},
+  cme axis/.style={cme main,-latex},
+  cme label/.style={font=\normalfont\fontsize{11pt}{13pt}\selectfont,
+                     inner sep=1.4pt,outer sep=0pt}
+}
+\endinput

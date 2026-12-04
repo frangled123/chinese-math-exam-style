@@ -1,0 +1,4 @@
+interface:
+  display_name: "中国数学考试排版与绘图"
+  short_description: "排版中文数学试卷、讲义及可编辑配图，核对印刷符号、几何关系与遮挡"
+  default_prompt: "用 $chinese-math-exam-style 排版这份数学材料，按题意绘图并核对实印效果。"

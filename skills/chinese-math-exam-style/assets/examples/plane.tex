@@ -1,0 +1,38 @@
+% SPDX-License-Identifier: MIT
+\documentclass[11pt,border=3pt]{standalone}
+\usepackage{cme-figure}
+
+\begin{document}
+\begin{tikzpicture}[x=0.72cm,y=0.72cm]
+  % Place AB horizontally and reconstruct C from the three side lengths.
+  \def\sideAB{8}
+  \def\sideBC{6}
+  \def\sideAC{4}
+  \pgfmathsetmacro{\vertexCX}{(\sideAB^2+\sideAC^2-\sideBC^2)/(2*\sideAB)}
+  \pgfmathsetmacro{\vertexCY}{sqrt(\sideAC^2-\vertexCX^2)}
+  \pgfmathsetmacro{\splitFraction}{\sideAB/(\sideAB+\sideAC)}
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (\sideAB,0);
+  \coordinate (C) at (\vertexCX,\vertexCY);
+  \coordinate (D) at ($(B)!\splitFraction!(C)$);
+
+  \draw[cme main] (A) -- (B) -- (C) -- cycle;
+  \draw[cme main] (A) -- (D);
+
+  % The two equal angle marks share a radius and have one tick each.
+  \pgfmathsetmacro{\halfAngle}{0.5*atan2(\vertexCY,\vertexCX)}
+  \draw[line width=0.4pt] (0.96,0)
+    arc[start angle=0,end angle={2*\halfAngle},radius=0.96];
+  \foreach \direction in {0.5,1.5} {
+    \pgfmathsetmacro{\tickAngle}{\direction*\halfAngle}
+    \draw[line width=0.4pt]
+      ({0.88*cos(\tickAngle)},{0.88*sin(\tickAngle)})
+      -- ({1.04*cos(\tickAngle)},{1.04*sin(\tickAngle)});
+  }
+
+  \node[cme label,below left=1pt] at (A) {$A$};
+  \node[cme label,below right=1pt] at (B) {$B$};
+  \node[cme label,above=1.4pt] at (C) {$C$};
+  \node[cme label,above right=1pt] at (D) {$D$};
+\end{tikzpicture}
+\end{document}

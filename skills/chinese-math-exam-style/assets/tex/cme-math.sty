@@ -1,0 +1,31 @@
+% SPDX-License-Identifier: MIT
+\NeedsTeXFormat{LaTeX2e}[2021-06-01]
+\ProvidesPackage{cme-math}[2026/12/03 Chinese school mathematics notation]
+\RequirePackage{amsmath}
+\@ifclassloaded{exam-zh}{}{%
+  \RequirePackage{unicode-math}
+  \unimathsetup{math-style=ISO,bold-style=ISO,partial=upright}
+  \setmathfont{XITSMath-Regular.otf}[StylisticSet=8]
+  % The published symbols package supplies the same similarity and congruence
+  % signs as the exam class. Load it after unicode-math in other classes.
+  \RequirePackage{exam-zh-symbols}
+}
+\RequirePackage[nolimits]{cmupint}
+
+\providecommand{\dif}{\mathop{}\!\mathrm{d}}
+\NewDocumentCommand{\CMEperm}{mm}{\mathrm{A}_{#1}^{#2}}
+\NewDocumentCommand{\CMEcomb}{mm}{\mathrm{C}_{#1}^{#2}}
+\NewDocumentCommand{\CMEvec}{m}{\symbfit{#1}}
+\NewDocumentCommand{\CMEzero}{}{\symbfup{0}}
+\NewDocumentCommand{\CMEfloor}{m}{\left\lfloor#1\right\rfloor}
+
+\AddToHook{begindocument/end}{%
+  \renewcommand{\uppi}{\symup{\pi}}%
+  \renewcommand{\parallel}{\mathrel{/\mskip-2.5mu/}}%
+  \let\leq\leqslant \let\le\leqslant
+  \let\geq\geqslant \let\ge\geqslant
+  % Preserve any font/language initialization already installed on these hooks.
+  \everymath\expandafter{\the\everymath\displaystyle}%
+  \everydisplay\expandafter{\the\everydisplay\displaystyle}%
+}
+\endinput

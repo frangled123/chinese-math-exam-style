@@ -1,0 +1,33 @@
+% !TeX program = lualatex
+% SPDX-License-Identifier: MIT
+\documentclass[11pt,border=3pt]{standalone}
+\usepackage{cme-figure}
+\input{cme-hidden.tex}
+\providecommand{\StepView}{oblique}
+\begin{document}
+\begin{tikzpicture}
+  % A single stepped solid. The raised central block hides part of rear edge MN.
+  % Try isometric or orthographic in place of oblique to change the viewpoint.
+  \HLSetup[view=\StepView,recede angle=45,recede scale=0.5,
+    azimuth=-66,elevation=24,roll=0]
+  \HLVertex{a}{-3.15,0,0}    \HLVertex{b}{2.45,0,0}
+  \HLVertex{c}{2.45,2.05,0}  \HLVertex{d}{-3.15,2.05,0}
+  \HLVertex{e}{-3.15,0,0.48} \HLVertex{f}{2.45,0,0.48}
+  \HLVertex{M}{-3.15,2.05,0.48} \HLVertex{N}{2.45,2.05,0.48}
+  \HLVertex{p}{-0.85,0,0.48}    \HLVertex{q}{0.55,0,0.48}
+  \HLVertex{r}{0.55,1.05,0.48}  \HLVertex{s}{-0.85,1.05,0.48}
+  \HLVertex{P}{-0.85,0,1.85}    \HLVertex{Q}{0.55,0,1.85}
+  \HLVertex{R}{0.55,1.05,1.85}  \HLVertex{U}{-0.85,1.05,1.85}
+
+  \HLFace{a,b,c,d}
+  \HLFace{a,b,f,q,Q,P,p,e}
+  \HLFace{d,c,N,M}
+  \HLFace{a,d,M,e}  \HLFace{b,c,N,f}
+  \HLFace{e,p,s,r,q,f,N,M}
+  \HLFace{p,P,U,s}  \HLFace{q,Q,R,r}  \HLFace{s,r,R,U}
+  \HLFace{P,Q,R,U}
+  \HLRender
+  \HLLabel[above left]{M}{$M$}
+  \HLLabel[above right]{N}{$N$}
+\end{tikzpicture}
+\end{document}
