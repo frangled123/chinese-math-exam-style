@@ -1,24 +1,28 @@
 # 中国数学考试排版与绘图
 
-为中文中学数学试卷、解答、讲义和独立配图提供可复用的 Codex 技能。试卷沿用 A4 单栏 11pt 的印刷设置；已有讲义可以单独引入符号和配图。图形保留可编辑的 TeX 模型，输出 PDF、SVG。
+简体中文 · [English](README.en.md)
+
+为中文中学数学试卷、解答、讲义和独立配图提供可复用的 AI 技能。试卷采用 A4 单栏、11pt 排版。已有讲义可以单独引入数学符号或配图，沿用自己的页面设置。每幅图都保留可编辑的 TeX 源稿，可导出矢量 PDF 和 SVG。
 
 | 想先看什么 | 成品 |
 | --- | --- |
 | 图形选择题、多空与分问 | [原创样卷](previews/exam.pdf) · [配套解答](previews/solutions.pdf) |
-| 已有讲义接入同一套数学记号 | [讲义样张](previews/handout.pdf) · [数学符号印样](previews/symbols.pdf) |
-| 自动处理立体遮挡 | [22° 俯角圆锥](previews/cone.svg) · [局部遮挡的多面体](previews/occlusion.svg) |
+| 讲义与试卷共用数学记号 | [讲义样张](previews/handout.pdf) · [数学符号印样](previews/symbols.pdf) |
+| 立体图的视角与遮挡 | [22° 俯角圆锥](previews/cone.svg) · [一条棱局部被挡的台阶体](previews/occlusion.svg) |
 
-## 在 Codex 中使用
+## 安装与调用
 
-将仓库 `skills/chinese-math-exam-style` 目录完整放入本机的 Codex 技能目录，通常为 `~/.codex/skills/`。试卷和讲义可保存在任意工作目录。新开项目会话后，调用示例为：
+下载并解压技能 ZIP，将得到的 `chinese-math-exam-style` 文件夹放入 Codex 的用户技能目录，通常为 `~/.codex/skills/`。从仓库安装时，复制 `skills/chinese-math-exam-style` 即可。使用其他能读取本地文件的 AI 时，可让它先读解压目录中的 `SKILL.md`，再给它自己的题稿。[下载 v0.1.0 技能包](https://github.com/frangled123/chinese-math-exam-style/releases/download/v0.1.0/chinese-math-exam-style-v0.1.0.zip)
 
-> 用 $chinese-math-exam-style 把下面三道题排成一张 A4 练习卷，解答另存。几何图按一般位置绘制，给我可编辑的题稿和 PDF。
+在任意项目里新开 Codex 会话，可以直接输入下面的请求。
 
-> 用 $chinese-math-exam-style 单独画一个直圆锥。让圆底的长轴水平，标出高，试两个俯角，导出 PDF 和 SVG。
+> 用 $chinese-math-exam-style 把下面三道题排成一张 A4 练习卷，解答另存。几何图按题设画出一般情形，给我可编辑的题稿和 PDF。
+
+> 用 $chinese-math-exam-style 单独画一个直圆锥。让底面椭圆的长轴水平，标出高，试两个俯角，导出 PDF 和 SVG。
 
 ## 在空目录试排
 
-使用 Python 3.9+、含中文组件的 TeX Live 或 MacTeX，以及 Poppler。样例构建会同时运行 XeLaTeX 和 LuaLaTeX。已安装到默认位置时可运行：
+需要 Python 3.9+、含中文组件的 TeX Live 或 MacTeX，以及 Poppler。试卷和平面图用 XeLaTeX，三维图用 LuaLaTeX。按默认路径安装后，运行下列命令。
 
 ```sh
 SKILL="$HOME/.codex/skills/chinese-math-exam-style"
@@ -27,15 +31,19 @@ python3 "$SKILL/scripts/build.py" samples 我的试排
 python3 "$SKILL/scripts/check.py" 我的试排/out
 ```
 
-`我的试排` 中保存可编辑的稿件。`out` 保存四份印样和各图的 PDF、SVG。将 `SKILL` 改为仓库中技能目录的路径，也可直接使用工作副本。自己的稿件可单独编译：
+`我的试排` 中是可编辑稿件。`out` 中有试卷、解答、讲义、符号印样四份 PDF，`out/figures` 中有八幅图各自的 PDF 与 SVG。也可将 `SKILL` 指向解压所得的技能目录。已有自己的题稿和配图时，可逐份编译。
 
 ```sh
 python3 "$SKILL/scripts/build.py" tex 几何图.tex --svg -o 成品/图
 python3 "$SKILL/scripts/build.py" tex 练习卷.tex -I 成品/图 -o 成品
 ```
 
-图内记号与正文共享定义，点名应靠近正确点位并避开图线。立体图按遮挡面切分同一条棱上的虚实段，支持标准斜二测、正等测和可调正投影。用 22° 示例可观察视角如何同时影响底圆、轮廓母线和投影高度。[使用入口](skills/chinese-math-exam-style/SKILL.md) · [成品核验方法](skills/chinese-math-exam-style/references/print-checks.md)
+## 符号与绘图约定
+
+- 题干、选项、解答和图内共用数学符号定义。普通波浪关系默认写 `\sim*`，只有几何相似才写 `\sim`。[排版与符号](skills/chinese-math-exam-style/references/typography.md)
+- 题设允许一般位置时，选取能看出一般性的构图。点名靠近所属点并避开图线，在单图和嵌入后的题页上都核对实际字形。[平面图与标签](skills/chinese-math-exam-style/references/plane-geometry.md)
+- 立体图按遮挡面把同一条棱切分为实线段和虚线段。可选标准斜二测、正等测或可调俯角的正投影。圆锥样图的 22° 是一个可调整的取景参数。[立体几何与消隐](skills/chinese-math-exam-style/references/solid-geometry.md) · [成品核验](skills/chinese-math-exam-style/references/print-checks.md)
 
 ## 许可
 
-Fred Cheung 的技能、模板、示例与消隐扩展采用 MIT 许可。排版约定来自中文中学数学试卷的实际编校经验。第三方宏包及字体沿用各自许可。[MIT 许可](LICENSE) · [依赖与来源](skills/chinese-math-exam-style/references/dependencies.md)
+Fred Cheung 的技能、模板、原创示例与三维消隐扩展采用 MIT 许可。排版约定来自中文中学数学试卷的编校实践。第三方宏包及字体沿用各自许可。[MIT 许可](LICENSE) · [依赖与来源](skills/chinese-math-exam-style/references/dependencies.md)
