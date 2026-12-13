@@ -12,7 +12,7 @@
 
 ## v0.3.0 升级
 
-[四页分科印样](previews/subjects.pdf) · [70 条命令与示例](skills/chinese-math-exam-style/references/数学命令参考手册.md) · [AI 语义判断](skills/chinese-math-exam-style/references/AI语义判断与校验规范.md)
+[四页分科印样](previews/subjects.pdf) · [70 条命令与示例](skills/chinese-math-exam-style/references/commands.md) · [AI 语义判断](skills/chinese-math-exam-style/references/semantic-checks.md)
 
 `cme-math` 统一加载 `cme-symbols`、`cme-geometry`、`cme-calculus`、`cme-algebra` 和 `cme-probability`。也可以按学科单独使用。`\CMEpartial` 表示直立偏导，`\partial` 保留原生边界符号。支持圆弧、分块虚线、矩阵转置、常用分布和专用讲义环境。展示公式的多重积分默认下置积分域。请完整更新样式目录。
 

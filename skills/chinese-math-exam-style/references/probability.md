@@ -13,4 +13,4 @@
 
 ## 可选命令
 
-`\CMEprob`、`\CMEexpect`、`\CMEvar` 默认输出正体 P、E、D。`\CMEcov{X}{Y}` 输出正体 Cov，`\CMEcorr{X}{Y}` 输出带下标的相关系数。五个分布快捷命令仅排印传入参数，见[命令手册](数学命令参考手册.md)。
+`\CMEprob`、`\CMEexpect`、`\CMEvar` 默认输出正体 P、E、D。`\CMEcov{X}{Y}` 输出正体 Cov，`\CMEcorr{X}{Y}` 输出带下标的相关系数。五个分布快捷命令仅排印传入参数，见[命令手册](commands.md)。

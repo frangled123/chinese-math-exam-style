@@ -15,8 +15,8 @@ license: MIT
 - 先判断原稿的数学语义。普通 LaTeX 中的 `\sim` 不自动改写。已确认使用 v0.1.0 的旧稿按[迁移说明](references/migration.md)处理。上下文不足时保留原稿，标明需要核对的题号。
 
 - 偏导写 `\CMEpartial`，边界保留 `\partial`。增量写 `\CMEDelta`，普通变量或判别式保留原义。矩阵可写 `\CMEmat{A}`，向量写 `\CMEvec{\alpha}`。只加粗数学对象，转置用无衬线正体 T。
-- 开始前读[通用规范](references/通用数学排版规范.md)和[AI 语义与校验](references/AI语义判断与校验规范.md)。严格区分必须、推荐、可选和模板四类规则。清晰等效的标准写法允许保留。
-- 按材料选读[几何](references/几何排版规范.md)、[微积分](references/微积分排版规范.md)、[线性代数](references/线性代数排版规范.md)、[概率统计](references/概率统计排版规范.md)、[试卷与讲义](references/试卷与讲义版式规范.md)。[命令手册](references/数学命令参考手册.md)与 `assets/commands.json` 列出全部输入示例。原始学科约定与题意优先。
+- 开始前读[通用规范](references/general-math.md)和[AI 语义与校验](references/semantic-checks.md)。严格区分必须、推荐、可选和模板四类规则。清晰等效的标准写法允许保留。
+- 按材料选读[几何](references/geometry-notation.md)、[微积分](references/calculus.md)、[线性代数](references/linear-algebra.md)、[概率统计](references/probability.md)、[试卷与讲义](references/layout.md)。[命令手册](references/commands.md)与 `assets/commands.json` 列出全部输入示例。原始学科约定与题意优先。
 
 | 当前工作 | 使用方法 |
 | --- | --- |
