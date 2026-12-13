@@ -89,7 +89,7 @@ class PrintTests(unittest.TestCase):
 
     def test_standard_commands_match_unicode_math(self):
         formula = (r"$a\sim b,\ x\parallel y,\ c\cong d,\ a\le b\ge c,\ u\leq v\geq w,"
-                   r"A\subseteq B,\ A\cap B,\ A\cup B,\ \vec{x},\ \partial,\ \frac12,\ \int_0^1f(x)\,dx,\ \oint,\ \oiint,\ \oiiint$")
+                   r"A\subseteq B,\ A\cap B,\ A\cup B,\ \vec{x},\ \partial,\ \Delta,\ \nabla,\ \sqrt{x},\ \frac12,\ \int_0^1f(x)\,dx,\ \oint,\ \oiint,\ \oiiint$")
         raster = []
         for name, packages in (
             ("standard", r"\usepackage{amsmath,unicode-math}"

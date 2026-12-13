@@ -1,0 +1,197 @@
+% !TeX program = lualatex
+\documentclass[a4paper,11pt,oneside]{cmeexam}
+\usepackage{booktabs,array,xcolor}
+\definecolor{cmeink}{HTML}{174C59}
+\definecolor{cmehaze}{HTML}{577080}
+\newcommand{\topic}[2]{\par\vspace{3mm}{\large\bfseries\color{cmeink}#1}\quad
+  {\small\color{cmehaze}#2}\par\smallskip}
+\newcommand{\plate}[3]{\noindent{\sffamily\bfseries\color{cmeink}CME\enspace / \enspace #1}%
+  \hfill{\small\color{cmehaze}数学排版印样\quad v0.3.0}\par
+  \vspace{3mm}{\Huge\bfseries #2\par}\vspace{2mm}%
+  {\color{cmehaze}#3\par}\vspace{2mm}{\color{cmeink}\hrule height.7pt}\par}
+\newcommand{\cmetableheight}{\renewcommand{\arraystretch}{1.65}}
+\begin{document}
+\plate{01}{常用记号与几何}{同一数学字体下，标准记号与专用字形可以并排使用。}
+\topic{01\quad 关系与算子}{左列为标准命令，右列为指定用途的写法。}
+\begingroup\cmetableheight\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+含义 & 标准命令 & 专用写法 \\
+\midrule
+波浪关系与相似 & $X\sim N(0,1)$ & $\triangle ABC\CMEsim\triangle DEF$ \\
+同构与几何全等 & $G\cong H$ & $\triangle ABC\CMEcong\triangle DEF$ \\
+平行 & $\ell\parallel m$ & $AB\CMEparallel CD$ \\
+边界与偏导 & $\partial\Omega$ & $\CMEpartial f/\CMEpartial x$ \\
+希腊字母与增量 & $\Delta,\ \pi_1,\ \pi_2$ & $\CMEDelta y=f(x+\CMEDelta x)-f(x)$ \\
+向量与零向量 & $\vec{a},\quad\overrightarrow{AB}$ & $\CMEvec{a}+\CMEvec{b}=\CMEzero$ \\
+字母与常数 & $e,\ i,\ \pi$ & $\eu^{\iu\uppi}+1=0$ \\
+\bottomrule
+\end{tabular*}\endgroup
+\topic{02\quad 几何对象}{圆弧随标记宽度伸展。夹角与圆弧使用不同的形状。}
+在 $\CMEparallelogram ABCD$ 中，$AB\CMEparallel CD$，$AD\CMEparallel BC$．
+\[
+  \CMEarc{AB}\quad\CMEarc{ACB}\qquad
+  \CMEangle{\CMEvec{a}}{\CMEvec{b}}\qquad
+  \cos\theta=\frac{\CMEinner{\CMEvec{a}}{\CMEvec{b}}}
+  {\CMEnorm{\CMEvec{a}}\,\CMEnorm{\CMEvec{b}}}
+\]
+\topic{03\quad 集合、取整与根式}{括号高度随公式变化。}
+\[
+  S=\CMEset{x\in\mathbb{R}\mid \CMEabs{x}<2},\qquad
+  \CMEfloor{-1.2}=-2,\qquad \CMEceil{-1.2}=-1
+\]
+\[
+  \CMEsqrt[3]{1+\frac{y}{x}}\qquad
+  \CMEabs{\frac{a-b}{a+b}}\qquad
+  \CMEsqrt{a^2+b^2}=5\CMEunit{cm}\quad(a=3\CMEunit{cm},\ b=4\CMEunit{cm})
+\]
+\topic{04\quad 计数与函数}{函数名、单位与变量分开排印。}
+\[
+ \CMEperm{5}{2}=20,\quad \CMEcomb{5}{2}=10,\quad
+ \CMElcm(6,8)=24,\quad \CMEsgn(-3)=-1
+\]
+\[
+ \arccot x,\quad\arsinh x,\quad\arcosh x,\quad\artanh x,\quad\arcoth x
+\]
+\newpage
+\plate{02}{微积分与向量分析}{导数、边界、积分域和有向微元按各自的数学含义排版。}
+\topic{01\quad 导数与求值}{高阶导数的阶数加圆括号。}
+\[
+ \CMEderiv{y}{x},\qquad \CMEderiv[2]{y}{x},\qquad
+ f'_{-}(x_0),\quad f'_{+}(x_0),\quad f'''(x),\quad f^{(n)}(x)
+\]
+\[
+ \CMEeval{\CMEpderiv{f}{x}}{\substack{x=1\\y=2}}\qquad
+ \CMEpderiv[2]{f}{x}\qquad
+ \frac{\CMEpartial^2 f}{\CMEpartial x\,\CMEpartial y}\qquad
+ \CMEabs{\CMEjacobian{x,y}{u,v}}
+\]
+\topic{02\quad 两种积分域位置}{原生积分保持原样。多重积分的展示公式默认将区域放在下方。}
+\[
+ \int_a^b\quad\iint_D\quad\iiint_\Omega\qquad
+ \oint_L\quad\oiint_\Sigma\quad\oiiint_V
+\]
+\[
+ \CMEint_a^b\quad\CMEiint_D\quad\CMEiiint_\Omega\quad
+ \CMEiiiint_W\qquad \CMEoint_L\quad\CMEoiint_\Sigma\quad\CMEoiiint_V
+\]
+行内与上下标\qquad
+$\CMEoint_L\quad\CMEoiint_\Sigma\quad\CMEoiiint_V\qquad
+ {\scriptstyle\CMEoint\;\CMEoiint\;\CMEoiiint}\quad
+ {\scriptscriptstyle\CMEoint\;\CMEoiint\;\CMEoiiint}$．
+\topic{03\quad 向量场与定向边界}{同一公式中区分偏导与边界。}
+\[
+ \CMEiiint_\Omega
+ \left(\CMEpderiv{P}{x}+\CMEpderiv{Q}{y}+\CMEpderiv{R}{z}\right)\dif V
+ =\CMEoiint_{\partial\Omega}\CMEvec{F}\cdot\CMEvec{n}\dif S
+\]
+\[
+ \CMEgrad f=\CMEnabla f,\qquad
+ \CMEdiv\CMEvec{F}=\CMEnabla\cdot\CMEvec{F},\qquad
+ \CMErot\CMEvec{F}=\CMEcurl\CMEvec{F}=\CMEnabla\times\CMEvec{F}
+\]
+\topic{04\quad 极限与变换}{箭头、带说明的等号和外积。}
+\[
+ \CMEpunctured{x_0},\quad \CMEdiam D,\quad
+ \varliminf_{n\to\infty} a_n\leqslant\varlimsup_{n\to\infty}a_n,
+ \qquad \dif x\wedge\dif y=-\dif y\wedge\dif x
+\]
+\[
+ \CMEint_0^1 2x\eu^{x^2}\dif x
+ \xlongequal{u=x^2}\CMEint_0^1 \eu^u\dif u=\eu-1
+ \qquad A\Longrightarrow B,\quad B\nRightarrow A
+\]
+\newpage
+\plate{03}{线性代数与概率统计}{保留教材对矩阵、样本空间与分布参数的约定。}
+\topic{01\quad 矩阵与向量}{矩形矩阵记作 A，方阵记作 B，伴随矩阵使用星号。}
+\[
+ \CMEmat{A}=(a_{ij})_{m\times n},\qquad
+ \CMEvec{x}\CMEtranspose\CMEmat{B}\CMEvec{x},\qquad
+ \CMEmat{B}\CMEadjugate=(B_{ji}),\qquad
+ \CMEidentity_n,\quad\CMEzeromat,\quad\CMEzero
+\]
+\[
+ \CMEmat{D}=\CMEdiag(1,2,0),\qquad
+ \CMErank(\CMEmat{D})=2,\qquad \CMEtrace(\CMEmat{D})=3
+\]
+\topic{02\quad 分块与初等变换}{以下相似关系中的 A 和 B 为同阶方阵。}
+\[
+ \CMEblockmatrix{rr:rr}{1&2&3&4\\5&6&7&8\\\CMEhdash 0&0&1&0\\0&0&0&1}
+ \qquad
+ \CMEaugmented{\CMEmat{A}}{\CMEvec{b}}
+ \qquad
+ \CMEblockmatrix{rr|r}{1&1&3\\1&-1&1}
+ \xrightarrow{r_2-r_1}
+ \CMEblockmatrix{rr|r}{1&1&3\\0&-2&-2}
+\]
+\[
+ {\CMEmatrixstyle{square}\CMEmatrix{1&0\\0&1}}\quad
+ \CMEmatrix{1&0\\0&1}\qquad
+ \CMEmat{A}\sim\CMEmat{B}\quad\Longleftrightarrow\quad
+ \exists\,\CMEmat{P}\ \text{可逆},\quad
+ \CMEmat{B}=\CMEmat{P}^{-1}\CMEmat{A}\CMEmat{P}
+\]
+\topic{03\quad 概率与数字特征}{正体算子是可选写法。}
+\[
+ \CMEprob{A\mid B}=\frac{\CMEprob{A\cap B}}{\CMEprob{B}}\quad
+ (\CMEprob{B}>0),\qquad
+ \CMEexpect{X},\quad\CMEvar{X},\quad\CMEcov{X}{Y},\quad\CMEcorr{X}{Y}
+\]
+\[
+ \CMEcorr{X}{Y}=\frac{\CMEcov{X}{Y}}{\sqrt{\CMEvar{X}\CMEvar{Y}}}
+ \qquad (\CMEvar{X}>0,\ \CMEvar{Y}>0)
+\]
+\topic{04\quad 分布与估计}{此例正态分布的第二参数为方差，指数分布使用率参数。}
+\[
+ X\sim\CMEnormal{\mu}{\sigma^2},\quad
+ Y\sim\CMEbinomial{n}{p},\quad Z\sim\CMEpoisson{\lambda},\quad
+ U\sim\CMEuniform{a}{b},\quad T\sim\CMEexponential{\lambda}
+\]
+\[
+ \bar X=\frac{1}{n}\sum_{i=1}^n X_i,\qquad
+ S^2=\frac{1}{n-1}\sum_{i=1}^n (X_i-\bar X)^2,\qquad
+ \hat\theta,\quad\underline{\theta},\quad\overline{\theta}
+\]
+\newpage
+\plate{04}{讲义示例}{定义、定理、命题和推论共用一组序号．例题与练习另行编号．}
+\begin{CMEdefinition}[点处的导数]
+若极限存在，则称
+\[
+ f'(x_0)=\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}{h}
+\]
+为函数 $f$ 在点 $x_0$ 处的导数．
+\end{CMEdefinition}
+\begin{CMEtheorem}[可导与连续]
+若函数 $f$ 在 $x_0$ 处可导，则它在 $x_0$ 处连续．
+\end{CMEtheorem}
+\begin{CMEproof}
+当 $h\ne 0$ 时，$\CMEDelta y=f(x_0+h)-f(x_0)$ 满足
+\[
+ \CMEDelta y=\frac{f(x_0+h)-f(x_0)}{h}\,h\xrightarrow{h\to0} f'(x_0)\cdot0=0.
+\]
+\end{CMEproof}
+\begin{CMEproposition}
+若 $g(x)=x^2$，则对任意实数 $x$，均有 $g'(x)=2x$．
+\end{CMEproposition}
+\begin{CMEcorollary}
+函数 $g(x)=x^2$ 在实数集上连续．
+\end{CMEcorollary}
+\topic{应用}{用导数定义判断分段函数在分界点的可导性．}
+\begin{CMEexample}
+已知 $a$ 为实数．若下列函数在原点可导，求 $a$．
+\[
+ F(x)=\begin{cases}x^2,& x<0,\\ ax,&x\geqslant0.\end{cases}
+\]
+\end{CMEexample}
+\begin{CMEhint}分别考虑左右两侧的差商．\end{CMEhint}
+\begin{CMEsolution}
+由于 $F(0)=0$，有
+\[
+ F'_{-}(0)=\lim_{h\to0^-}\frac{h^2}{h}=0,\qquad
+ F'_{+}(0)=\lim_{h\to0^+}\frac{ah}{h}=a.
+\]
+当且仅当 $a=0$ 时两侧导数相等．
+\end{CMEsolution}
+\begin{CMEexercise}
+若将例题中的 $x^2$ 改为 $\sin x$，其余条件不变，求 $a$ 的值．
+\end{CMEexercise}
+\end{document}

@@ -1,0 +1,38 @@
+% SPDX-License-Identifier: MIT
+\NeedsTeXFormat{LaTeX2e}[2021-06-01]
+\ProvidesPackage{cme-symbols}[2026/12/13 v0.3.0 Shared mathematical notation]
+\RequirePackage{iftex}
+\RequireLuaTeX
+\RequirePackage{amsmath}
+% If the document already owns its math font, leave that choice alone.
+\@ifpackageloaded{unicode-math}{}{%
+  \RequirePackage{unicode-math}%
+  \setmathfont{XITSMath-Regular.otf}}
+\providecommand{\eu}{\symup{e}}
+\providecommand{\iu}{\symup{i}}
+\providecommand{\uppi}{\symup{\pi}}
+\providecommand{\dif}{\mathop{}\!\mathrm{d}}
+\NewDocumentCommand{\CMEperm}{mm}{\mathrm{A}_{#1}^{#2}}
+\NewDocumentCommand{\CMEcomb}{mm}{\mathrm{C}_{#1}^{#2}}
+\NewDocumentCommand{\CMEfloor}{m}{\left\lfloor#1\right\rfloor}
+\NewDocumentCommand{\CMEceil}{m}{\left\lceil#1\right\rceil}
+\NewDocumentCommand{\CMEabs}{m}{\left\lvert#1\right\rvert}
+\NewDocumentCommand{\CMEnorm}{m}{\left\lVert#1\right\rVert}
+\NewDocumentCommand{\CMEset}{m}{\left\{#1\right\}}
+\NewDocumentCommand{\CMEinner}{mm}{\left\langle#1,#2\right\rangle}
+\NewDocumentCommand{\CMEsqrt}{om}{%
+  \IfNoValueTF{#1}{\sqrt{\vphantom{X}#2}}{\sqrt[#1]{\vphantom{X}#2}}}
+\NewDocumentCommand{\CMEunit}{m}{\,\mathrm{#1}}
+\NewDocumentCommand{\CMElcm}{}{\operatorname{lcm}}
+\NewDocumentCommand{\CMEsgn}{}{\operatorname{sgn}}
+\providecommand{\arccot}{\operatorname{arccot}}
+\providecommand{\arsinh}{\operatorname{arsinh}}
+\providecommand{\arcosh}{\operatorname{arcosh}}
+\providecommand{\artanh}{\operatorname{artanh}}
+\providecommand{\arcoth}{\operatorname{arcoth}}
+% amsmath's extensible arrows use the current style's relation spacing.
+\newcommand{\CME@eqfill}[1]{%
+  \leaders\hbox{\vrule width.06em height.33em depth-.28em
+    \kern-.06em\vrule width.06em height.16em depth-.11em}\hfill}
+\providecommand{\xlongequal}[2][]{\ext@arrow 0066\CME@eqfill{#1}{#2}}
+\endinput

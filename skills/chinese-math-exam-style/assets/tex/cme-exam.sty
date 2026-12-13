@@ -1,6 +1,6 @@
 % SPDX-License-Identifier: MIT
 \NeedsTeXFormat{LaTeX2e}[2021-06-01]
-\ProvidesPackage{cme-exam}[2026/12/13 v0.2.0 Chinese mathematics exam layout]
+\ProvidesPackage{cme-exam}[2026/12/13 v0.3.0 Chinese mathematics exam layout]
 \RequirePackage{geometry}
 \RequirePackage{graphicx}
 \RequirePackage{fancyhdr}
@@ -44,4 +44,21 @@
   \else
     \unvbox\CME@questionbox
   \fi\par}
+% Lecture blocks have private names. They neither load a theorem style nor
+% change counters or punctuation in a host document's own theorem environments.
+\newcounter{CMEstatement}
+\newcounter{CMEexample}
+\newcommand{\CME@block}[3]{%
+  \par\addvspace{.65\baselineskip}\noindent
+  \ifstrempty{#2}{}{\refstepcounter{#2}}%
+  \textbf{#1\ifstrempty{#2}{}{\,\arabic{#2}}\ifstrempty{#3}{}{（#3）}}\quad\ignorespaces}
+\NewDocumentEnvironment{CMEdefinition}{O{}}{\CME@block{定义}{CMEstatement}{#1}}{\par}
+\NewDocumentEnvironment{CMEtheorem}{O{}}{\CME@block{定理}{CMEstatement}{#1}}{\par}
+\NewDocumentEnvironment{CMEproposition}{O{}}{\CME@block{命题}{CMEstatement}{#1}}{\par}
+\NewDocumentEnvironment{CMEcorollary}{O{}}{\CME@block{推论}{CMEstatement}{#1}}{\par}
+\NewDocumentEnvironment{CMEexample}{O{}}{\CME@block{例题}{CMEexample}{#1}}{\par}
+\NewDocumentEnvironment{CMEexercise}{O{}}{\CME@block{练习}{CMEexample}{#1}}{\par}
+\NewDocumentEnvironment{CMEproof}{O{}}{\CME@block{证明}{}{#1}}{\par}
+\NewDocumentEnvironment{CMEsolution}{O{}}{\CME@block{解答}{}{#1}}{\par}
+\NewDocumentEnvironment{CMEhint}{O{}}{\CME@block{提示}{}{#1}}{\par}
 \endinput

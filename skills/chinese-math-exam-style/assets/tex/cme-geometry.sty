@@ -1,0 +1,33 @@
+% SPDX-License-Identifier: MIT
+\NeedsTeXFormat{LaTeX2e}[2021-06-01]
+\ProvidesPackage{cme-geometry}[2026/12/13 v0.3.0 School geometry relations]
+\RequirePackage{cme-symbols}
+\RequirePackage{pict2e}
+\NewDocumentCommand{\CMEarc}{m}{\overparen{#1}}
+\NewDocumentCommand{\CMEangle}{mm}{\widehat{#1,#2}}
+\newcommand{\CME@para}[1]{%
+  \vcenter{\hbox{\setlength{\unitlength}{#1}%
+    \begin{picture}(100,58)
+      \linethickness{5\unitlength}\polygon(4,3)(75,3)(96,55)(25,55)
+    \end{picture}}}}
+\NewDocumentCommand{\CMEparallelogram}{}{\mathord{\mathchoice
+  {\CME@para{.01em}}{\CME@para{.01em}}{\CME@para{.007em}}{\CME@para{.005em}}}}
+\NewDocumentCommand{\CMEparallel}{}{\mathrel{/\mskip-2.5mu/}}
+
+% Draw in units of 1/100 em. Scale both the path and its stroke for scripts.
+\newcommand{\CME@wave}[3]{%
+  \vcenter{\hbox{\setlength{\unitlength}{#1}%
+    \begin{picture}(100,#2)(0,\numexpr50-#2\relax)
+      \linethickness{5\unitlength}\roundcap
+      \cbezier(28,43)(-1,56)(-3,4)(22,4)
+      \cbezier(22,4)(43,4)(57,46)(78,46)
+      \cbezier(78,46)(103,46)(101,-6)(72,7)
+      #3%
+    \end{picture}}}}
+\newcommand{\CME@relation}[2]{\mathrel{\mathchoice
+  {\CME@wave{.01em}{#1}{#2}}{\CME@wave{.01em}{#1}{#2}}%
+  {\CME@wave{.007em}{#1}{#2}}{\CME@wave{.005em}{#1}{#2}}}}
+\NewDocumentCommand{\CMEsim}{}{\CME@relation{50}{}}
+\NewDocumentCommand{\CMEcong}{}{\CME@relation{78}{%
+  \Line(6,-10)(94,-10)\Line(6,-25)(94,-25)}}
+\endinput

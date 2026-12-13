@@ -1,0 +1,58 @@
+% SPDX-License-Identifier: MIT
+\NeedsTeXFormat{LaTeX2e}[2021-06-01]
+\ProvidesPackage{cme-algebra}[2026/12/13 v0.3.0 Vectors and linear algebra]
+\RequirePackage{cme-symbols,etoolbox}
+\NewDocumentCommand{\CMEvec}{m}{\symbfit{#1}}
+\NewDocumentCommand{\CMEzero}{}{\symbfup{0}}
+\NewDocumentCommand{\CMEmat}{m}{\symbfit{#1}}
+\newcommand{\CMEtranspose}{^{\mathsf{T}}}
+\newcommand{\CMEadjugate}{^{*}}
+\NewDocumentCommand{\CMEidentity}{}{\CMEmat{E}}
+\NewDocumentCommand{\CMEzeromat}{}{\CMEmat{O}}
+\NewDocumentCommand{\CMErank}{}{\operatorname{rank}}
+\NewDocumentCommand{\CMEtrace}{}{\operatorname{tr}}
+\NewDocumentCommand{\CMEdiag}{}{\operatorname{diag}}
+\newif\ifCME@square
+\NewDocumentCommand{\CMEmatrixstyle}{m}{%
+  \ifstrequal{#1}{square}{\CME@squaretrue}{\CME@squarefalse}}
+\newcommand{\CME@open}{\left\ifCME@square[\else(\fi}
+\newcommand{\CME@close}{\right\ifCME@square]\else)\fi}
+\NewDocumentCommand{\CMEmatrix}{m}{\CME@open\begin{matrix}#1\end{matrix}\CME@close}
+\NewDocumentCommand{\CMEaugmented}{mm}{\CME@open#1\,\middle|\,#2\CME@close}
+
+% Separators are local to the block matrix. No global array patches.
+\newcommand{\CME@vsep}{\hspace{\arraycolsep}%
+  \lower\dp\@arstrutbox\vbox to \dimexpr\ht\@arstrutbox+\dp\@arstrutbox\relax{%
+    \cleaders\vbox to .38em{\hrule width.04em height.21em\vfil}\vfill}%
+  \hspace{\arraycolsep}}
+\ExplSyntaxOn
+\tl_new:N \l__cme_columns_tl
+\tl_new:N \l__cme_count_tl
+\cs_new_protected:Npn \__cme_block:nn #1#2
+  {
+    \begin{array}{#1}#2\end{array}
+  }
+\cs_generate_variant:Nn \__cme_block:nn { Vn }
+\NewDocumentCommand{\CMEblockmatrix}{mm}
+  {
+    \group_begin:
+    \regex_match:nnTF { \A [lcr] (?: [|:]? [lcr] )* \Z } {#1}
+      {
+        \tl_set:Nn \l__cme_count_tl {#1}
+        \regex_replace_all:nnN { [|:] } {} \l__cme_count_tl
+        \cs_set:Npx \CMEcolcount { \tl_count:N \l__cme_count_tl }
+        \cs_set:Npn \CMEhdash {
+          \noalign{\vskip .12em}
+          \multispan{\CMEcolcount}
+          \cleaders\hbox to .38em{\vrule width.21em height.04em\hfil}\hfill\cr
+          \noalign{\vskip .12em}
+        }
+        \tl_set:Nn \l__cme_columns_tl {#1}
+        \regex_replace_all:nnN { : } { \cO\@ \cB\{ \c{CME@vsep} \cE\} } \l__cme_columns_tl
+        \CME@open\__cme_block:Vn \l__cme_columns_tl {#2}\CME@close
+      }
+      { \PackageError{cme-algebra}{Invalid~column~pattern}{Use~l,c,r~and~separators~|~or~:} }
+    \group_end:
+  }
+\ExplSyntaxOff
+\endinput

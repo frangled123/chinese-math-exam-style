@@ -1,0 +1,505 @@
+{
+  "version": "0.3.0",
+  "modules": {
+    "symbols": "通用",
+    "geometry": "几何",
+    "calculus": "微积分",
+    "algebra": "线性代数",
+    "probability": "概率统计"
+  },
+  "commands": {
+    "eu": {
+      "module": "symbols",
+      "label": "自然常数",
+      "args": 0,
+      "sample": "\\eu",
+      "web": "\\mathrm{e}"
+    },
+    "iu": {
+      "module": "symbols",
+      "label": "虚数单位",
+      "args": 0,
+      "sample": "\\iu",
+      "web": "\\mathrm{i}"
+    },
+    "uppi": {
+      "module": "symbols",
+      "label": "圆周率",
+      "args": 0,
+      "sample": "\\uppi",
+      "web": "\\unicode{x03C0}"
+    },
+    "dif": {
+      "module": "symbols",
+      "label": "微分",
+      "args": 0,
+      "sample": "\\dif x",
+      "web": "\\,\\mathrm{d}"
+    },
+    "CMEunit": {
+      "module": "symbols",
+      "label": "单位",
+      "args": 1,
+      "sample": "\\CMEunit{cm}",
+      "web": "\\,\\mathrm{#1}"
+    },
+    "CMEperm": {
+      "module": "symbols",
+      "label": "排列",
+      "args": 2,
+      "sample": "\\CMEperm{n}{r}",
+      "web": "\\mathrm{A}_{#1}^{#2}"
+    },
+    "CMEcomb": {
+      "module": "symbols",
+      "label": "组合",
+      "args": 2,
+      "sample": "\\CMEcomb{n}{r}",
+      "web": "\\mathrm{C}_{#1}^{#2}"
+    },
+    "CMEfloor": {
+      "module": "symbols",
+      "label": "向下取整",
+      "args": 1,
+      "sample": "\\CMEfloor{x}",
+      "web": "\\left\\lfloor #1\\right\\rfloor"
+    },
+    "CMEceil": {
+      "module": "symbols",
+      "label": "向上取整",
+      "args": 1,
+      "sample": "\\CMEceil{x}",
+      "web": "\\left\\lceil #1\\right\\rceil"
+    },
+    "CMEabs": {
+      "module": "symbols",
+      "label": "绝对值",
+      "args": 1,
+      "sample": "\\CMEabs{x}",
+      "web": "\\left\\lvert #1\\right\\rvert"
+    },
+    "CMEnorm": {
+      "module": "symbols",
+      "label": "范数",
+      "args": 1,
+      "sample": "\\CMEnorm{x}",
+      "web": "\\left\\lVert #1\\right\\rVert"
+    },
+    "CMEset": {
+      "module": "symbols",
+      "label": "集合",
+      "args": 1,
+      "sample": "\\CMEset{x\\mid x>0}",
+      "web": "\\left\\{#1\\right\\}"
+    },
+    "CMEinner": {
+      "module": "symbols",
+      "label": "内积",
+      "args": 2,
+      "sample": "\\CMEinner{x}{y}",
+      "web": "\\left\\langle #1,#2\\right\\rangle"
+    },
+    "CMEsqrt": {
+      "module": "symbols",
+      "label": "根式",
+      "args": 1,
+      "optional": true,
+      "sample": "\\CMEsqrt[3]{x+1}",
+      "web": "\\sqrt@{#1}"
+    },
+    "CMElcm": {
+      "module": "symbols",
+      "label": "最小公倍数",
+      "args": 0,
+      "sample": "\\CMElcm(a,b)",
+      "web": "\\operatorname{lcm}"
+    },
+    "CMEsgn": {
+      "module": "symbols",
+      "label": "符号函数",
+      "args": 0,
+      "sample": "\\CMEsgn(x)",
+      "web": "\\operatorname{sgn}"
+    },
+    "arccot": {
+      "module": "symbols",
+      "label": "反余切",
+      "args": 0,
+      "sample": "\\arccot x",
+      "web": "\\operatorname{arccot}"
+    },
+    "arsinh": {
+      "module": "symbols",
+      "label": "反双曲正弦",
+      "args": 0,
+      "sample": "\\arsinh x",
+      "web": "\\operatorname{arsinh}"
+    },
+    "arcosh": {
+      "module": "symbols",
+      "label": "反双曲余弦",
+      "args": 0,
+      "sample": "\\arcosh x",
+      "web": "\\operatorname{arcosh}"
+    },
+    "artanh": {
+      "module": "symbols",
+      "label": "反双曲正切",
+      "args": 0,
+      "sample": "\\artanh x",
+      "web": "\\operatorname{artanh}"
+    },
+    "arcoth": {
+      "module": "symbols",
+      "label": "反双曲余切",
+      "args": 0,
+      "sample": "\\arcoth x",
+      "web": "\\operatorname{arcoth}"
+    },
+    "CMEsim": {
+      "module": "geometry",
+      "label": "几何相似",
+      "args": 0,
+      "sample": "\\triangle ABC\\CMEsim\\triangle DEF",
+      "web": "@glyph"
+    },
+    "CMEcong": {
+      "module": "geometry",
+      "label": "几何全等",
+      "args": 0,
+      "sample": "\\triangle ABC\\CMEcong\\triangle DEF",
+      "web": "@glyph"
+    },
+    "CMEparallel": {
+      "module": "geometry",
+      "label": "斜平行号",
+      "args": 0,
+      "sample": "AB\\CMEparallel CD",
+      "web": "@glyph"
+    },
+    "CMEparallelogram": {
+      "module": "geometry",
+      "label": "平行四边形",
+      "args": 0,
+      "sample": "\\CMEparallelogram ABCD",
+      "web": "@glyph"
+    },
+    "CMEarc": {
+      "module": "geometry",
+      "label": "圆弧",
+      "args": 1,
+      "sample": "\\CMEarc{ABC}",
+      "web": "\\overparen{#1}"
+    },
+    "CMEangle": {
+      "module": "geometry",
+      "label": "向量夹角",
+      "args": 2,
+      "sample": "\\CMEangle{a}{b}",
+      "web": "\\widehat{#1,#2}"
+    },
+    "CMEpartial": {
+      "module": "calculus",
+      "label": "直立偏导",
+      "args": 0,
+      "sample": "\\CMEpartial",
+      "web": "\\unicode{x2202}"
+    },
+    "CMEDelta": {
+      "module": "calculus",
+      "label": "增量",
+      "args": 0,
+      "sample": "\\CMEDelta x",
+      "web": "\\unicode{x0394}"
+    },
+    "CMEnabla": {
+      "module": "calculus",
+      "label": "粗直立算子",
+      "args": 0,
+      "sample": "\\CMEnabla",
+      "web": "\\boldsymbol{\\nabla}"
+    },
+    "CMEderiv": {
+      "module": "calculus",
+      "label": "普通导数",
+      "args": 2,
+      "optional": true,
+      "sample": "\\CMEderiv[2]{y}{x}",
+      "web": "\\frac{\\mathrm{d}@#1}{\\mathrm{d}#2@}"
+    },
+    "CMEpderiv": {
+      "module": "calculus",
+      "label": "偏导数",
+      "args": 2,
+      "optional": true,
+      "sample": "\\CMEpderiv[2]{f}{x}",
+      "web": "\\frac{\\unicode{x2202}@#1}{\\unicode{x2202}#2@}"
+    },
+    "CMEeval": {
+      "module": "calculus",
+      "label": "指定点求值",
+      "args": 2,
+      "sample": "\\CMEeval{f(x)}{x=1}",
+      "web": "\\left.#1\\right\\rvert_{#2}"
+    },
+    "CMEjacobian": {
+      "module": "calculus",
+      "label": "雅可比行列式",
+      "args": 2,
+      "sample": "\\CMEjacobian{x,y}{u,v}",
+      "web": "\\frac{\\unicode{x2202}(#1)}{\\unicode{x2202}(#2)}"
+    },
+    "CMEgrad": {
+      "module": "calculus",
+      "label": "梯度",
+      "args": 0,
+      "sample": "\\CMEgrad f",
+      "web": "\\operatorname{grad}"
+    },
+    "CMEdiv": {
+      "module": "calculus",
+      "label": "散度",
+      "args": 0,
+      "sample": "\\CMEdiv F",
+      "web": "\\operatorname{div}"
+    },
+    "CMErot": {
+      "module": "calculus",
+      "label": "旋度",
+      "args": 0,
+      "sample": "\\CMErot F",
+      "web": "\\operatorname{rot}"
+    },
+    "CMEcurl": {
+      "module": "calculus",
+      "label": "旋度",
+      "args": 0,
+      "sample": "\\CMEcurl F",
+      "web": "\\operatorname{curl}"
+    },
+    "CMEdiam": {
+      "module": "calculus",
+      "label": "直径",
+      "args": 0,
+      "sample": "\\CMEdiam D",
+      "web": "\\operatorname{diam}"
+    },
+    "CMEpunctured": {
+      "module": "calculus",
+      "label": "去心邻域",
+      "args": 1,
+      "sample": "\\CMEpunctured{x_0}",
+      "web": "\\mathring{U}\\left(#1\\right)"
+    },
+    "CMEint": {
+      "module": "calculus",
+      "label": "一重积分",
+      "args": 0,
+      "sample": "\\CMEint_a^b",
+      "web": "@glyph"
+    },
+    "CMEiint": {
+      "module": "calculus",
+      "label": "二重积分",
+      "args": 0,
+      "sample": "\\CMEiint_D",
+      "web": "@glyph"
+    },
+    "CMEiiint": {
+      "module": "calculus",
+      "label": "三重积分",
+      "args": 0,
+      "sample": "\\CMEiiint_\\Omega",
+      "web": "@glyph"
+    },
+    "CMEiiiint": {
+      "module": "calculus",
+      "label": "四重积分",
+      "args": 0,
+      "sample": "\\CMEiiiint_V",
+      "web": "@glyph"
+    },
+    "CMEoint": {
+      "module": "calculus",
+      "label": "闭合曲线积分",
+      "args": 0,
+      "sample": "\\CMEoint_L",
+      "web": "@glyph"
+    },
+    "CMEoiint": {
+      "module": "calculus",
+      "label": "闭合曲面积分",
+      "args": 0,
+      "sample": "\\CMEoiint_\\Sigma",
+      "web": "@glyph"
+    },
+    "CMEoiiint": {
+      "module": "calculus",
+      "label": "带圈三重积分",
+      "args": 0,
+      "sample": "\\CMEoiiint_V",
+      "web": "@glyph"
+    },
+    "CMEvec": {
+      "module": "algebra",
+      "label": "向量",
+      "args": 1,
+      "sample": "\\CMEvec{\\alpha}",
+      "web": "\\boldsymbol{#1}"
+    },
+    "CMEzero": {
+      "module": "algebra",
+      "label": "零向量",
+      "args": 0,
+      "sample": "\\CMEzero",
+      "web": "\\mathbf{0}"
+    },
+    "CMEmat": {
+      "module": "algebra",
+      "label": "矩阵字母",
+      "args": 1,
+      "sample": "\\CMEmat{A}",
+      "web": "\\boldsymbol{#1}"
+    },
+    "CMEtranspose": {
+      "module": "algebra",
+      "label": "转置",
+      "args": 0,
+      "sample": "\\CMEmat{A}\\CMEtranspose",
+      "web": "^{\\mathsf{T}}"
+    },
+    "CMEadjugate": {
+      "module": "algebra",
+      "label": "伴随矩阵",
+      "args": 0,
+      "sample": "\\CMEmat{A}\\CMEadjugate",
+      "web": "^{*}"
+    },
+    "CMEidentity": {
+      "module": "algebra",
+      "label": "单位矩阵",
+      "args": 0,
+      "sample": "\\CMEidentity_n",
+      "web": "\\boldsymbol{E}"
+    },
+    "CMEzeromat": {
+      "module": "algebra",
+      "label": "零矩阵",
+      "args": 0,
+      "sample": "\\CMEzeromat",
+      "web": "\\boldsymbol{O}"
+    },
+    "CMErank": {
+      "module": "algebra",
+      "label": "秩",
+      "args": 0,
+      "sample": "\\CMErank(A)",
+      "web": "\\operatorname{rank}"
+    },
+    "CMEtrace": {
+      "module": "algebra",
+      "label": "迹",
+      "args": 0,
+      "sample": "\\CMEtrace(A)",
+      "web": "\\operatorname{tr}"
+    },
+    "CMEdiag": {
+      "module": "algebra",
+      "label": "对角矩阵",
+      "args": 0,
+      "sample": "\\CMEdiag(a,b)",
+      "web": "\\operatorname{diag}"
+    },
+    "CMEaugmented": {
+      "module": "algebra",
+      "label": "增广矩阵",
+      "args": 2,
+      "sample": "\\CMEaugmented{\\CMEmat{A}}{\\CMEvec{b}}",
+      "web": "\\left(#1\\,\\middle|\\,#2\\right)"
+    },
+    "CMEmatrix": {
+      "module": "algebra",
+      "label": "矩阵",
+      "args": 1,
+      "sample": "\\CMEmatrix{a&b\\\\c&d}",
+      "web": "\\left(\\begin{matrix}#1\\end{matrix}\\right)"
+    },
+    "CMEblockmatrix": {
+      "module": "algebra",
+      "label": "分块矩阵",
+      "args": 2,
+      "sample": "\\CMEblockmatrix{c:c}{1&2\\\\\\CMEhdash 3&4}",
+      "web": "\\left(\\begin{array}{#1}#2\\end{array}\\right)"
+    },
+    "CMEprob": {
+      "module": "probability",
+      "label": "概率",
+      "args": 1,
+      "sample": "\\CMEprob{A\\mid B}",
+      "web": "\\mathrm{P}\\left(#1\\right)"
+    },
+    "CMEexpect": {
+      "module": "probability",
+      "label": "期望",
+      "args": 1,
+      "sample": "\\CMEexpect{X}",
+      "web": "\\mathrm{E}\\left(#1\\right)"
+    },
+    "CMEvar": {
+      "module": "probability",
+      "label": "方差",
+      "args": 1,
+      "sample": "\\CMEvar{X}",
+      "web": "\\mathrm{D}\\left(#1\\right)"
+    },
+    "CMEcov": {
+      "module": "probability",
+      "label": "协方差",
+      "args": 2,
+      "sample": "\\CMEcov{X}{Y}",
+      "web": "\\operatorname{Cov}\\left(#1,#2\\right)"
+    },
+    "CMEcorr": {
+      "module": "probability",
+      "label": "相关系数",
+      "args": 2,
+      "sample": "\\CMEcorr{X}{Y}",
+      "web": "\\rho_{#1,#2}"
+    },
+    "CMEnormal": {
+      "module": "probability",
+      "label": "正态分布",
+      "args": 2,
+      "sample": "\\CMEnormal{\\mu}{\\sigma^2}",
+      "web": "\\mathrm{N}\\left(#1,#2\\right)"
+    },
+    "CMEbinomial": {
+      "module": "probability",
+      "label": "二项分布",
+      "args": 2,
+      "sample": "\\CMEbinomial{n}{p}",
+      "web": "\\mathrm{B}\\left(#1,#2\\right)"
+    },
+    "CMEpoisson": {
+      "module": "probability",
+      "label": "泊松分布",
+      "args": 1,
+      "sample": "\\CMEpoisson{\\lambda}",
+      "web": "\\mathrm{P}\\left(#1\\right)"
+    },
+    "CMEuniform": {
+      "module": "probability",
+      "label": "均匀分布",
+      "args": 2,
+      "sample": "\\CMEuniform{a}{b}",
+      "web": "\\mathrm{U}\\left(#1,#2\\right)"
+    },
+    "CMEexponential": {
+      "module": "probability",
+      "label": "指数分布",
+      "args": 1,
+      "sample": "\\CMEexponential{\\lambda}",
+      "web": "\\operatorname{Exp}\\left(#1\\right)"
+    }
+  }
+}
