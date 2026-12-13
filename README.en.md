@@ -10,13 +10,13 @@ An AI skill for typesetting Chinese secondary-school math exams, worked solution
 | Consistent notation across handouts and exams | [Sample handout](previews/handout.pdf) · [Printed notation guide](previews/symbols.pdf) |
 | Projection and hidden lines | [Cone viewed at 22° elevation](previews/cone.svg) · [Stepped solid with a partly hidden edge](previews/occlusion.svg) |
 
-## Upgrading to v0.2.0
+## Upgrading to v0.2.1
 
 Use LuaLaTeX with the `cmeexam` class built on `ctexart` and `exam-zh-choices`. Standard math commands keep their Unicode math behavior. For manuscripts written specifically for v0.1.0, change geometric `\sim` to `\CMEsim` and ordinary `\sim*` to `\sim` in a single pass. Check the mathematical context before editing other sources. See the [migration guide](skills/chinese-math-exam-style/references/migration.md) or keep using [v0.1.0](https://github.com/frangled123/chinese-math-exam-style/releases/tag/v0.1.0).
 
 ## Install and use the skill
 
-Download and unzip the skill archive. Place the extracted `chinese-math-exam-style` folder in your Codex user skills directory, usually `~/.codex/skills/`. If you cloned this repository, copy `skills/chinese-math-exam-style` instead. With another AI that can read local files, ask it to read `SKILL.md` in the extracted folder before giving it your problems. The skill instructions and sample materials are in Chinese. [Download the v0.2.0 skill archive](https://github.com/frangled123/chinese-math-exam-style/releases/download/v0.2.0/chinese-math-exam-style-v0.2.0.zip)
+Download and unzip the skill archive. Place the extracted `chinese-math-exam-style` folder in your Codex user skills directory, usually `~/.codex/skills/`. If you cloned this repository, copy `skills/chinese-math-exam-style` instead. With another AI that can read local files, ask it to read `SKILL.md` in the extracted folder before giving it your problems. The skill instructions and sample materials are in Chinese. [Download the v0.2.1 skill archive](https://github.com/frangled123/chinese-math-exam-style/releases/download/v0.2.1/chinese-math-exam-style-v0.2.1.zip)
 
 In a new Codex session, try either of these prompts.
 
@@ -44,7 +44,7 @@ python3 "$SKILL/scripts/build.py" tex exam.tex -I output/figures -o output
 
 ## Notation and drawing conventions
 
-- Problems, answer choices, solutions, and figure labels share the same symbol definitions. Use `\sim` for ordinary tilde relations, including asymptotic equivalence and probability distributions. For geometric similarity, congruence and slanted parallel lines, use `\CMEsim`, `\CMEcong` and `\CMEparallel`. Use `\CMEint` for an upright integral. [Typesetting and notation](skills/chinese-math-exam-style/references/typography.md)
+- Problems, answer choices, solutions, and figure labels share the same symbol definitions. Use `\sim` for ordinary tilde relations, including asymptotic equivalence and probability distributions. For geometric similarity, congruence and slanted parallel lines, use `\CMEsim`, `\CMEcong` and `\CMEparallel`. Use `\CMEint` for an upright integral. The closed forms `\CMEoint`, `\CMEoiint` and `\CMEoiiint` draw centered circles in all four math styles. [Typesetting and notation](skills/chinese-math-exam-style/references/typography.md)
 - When the givens allow a general configuration, choose one that makes this clear. Place each point label close to its point and clear of nearby lines. Inspect the glyphs in both the standalone figure and the printed page. [Plane geometry and labels](skills/chinese-math-exam-style/references/plane-geometry.md)
 - The solid geometry renderer splits an edge into visible and hidden segments wherever a surface obscures it. It supports cabinet projection, isometric projection, and orthographic views with adjustable elevation. The 22° elevation in the cone example is a parameter you can change. [Solid geometry and hidden lines](skills/chinese-math-exam-style/references/solid-geometry.md) · [Checking the printed result](skills/chinese-math-exam-style/references/print-checks.md)
 

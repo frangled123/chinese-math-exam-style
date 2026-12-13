@@ -89,7 +89,7 @@ class PrintTests(unittest.TestCase):
 
     def test_standard_commands_match_unicode_math(self):
         formula = (r"$a\sim b,\ x\parallel y,\ c\cong d,\ a\le b\ge c,\ u\leq v\geq w,"
-                   r"A\subseteq B,\ A\cap B,\ A\cup B,\ \vec{x},\ \partial,\ \frac12,\ \int_0^1f(x)\,dx$")
+                   r"A\subseteq B,\ A\cap B,\ A\cup B,\ \vec{x},\ \partial,\ \frac12,\ \int_0^1f(x)\,dx,\ \oint,\ \oiint,\ \oiiint$")
         raster = []
         for name, packages in (
             ("standard", r"\usepackage{amsmath,unicode-math}"
@@ -105,6 +105,49 @@ class PrintTests(unittest.TestCase):
                 raster.append((page.size, page.tobytes()))
         self.assertEqual(raster[0][0], raster[1][0])
         self.assertTrue(raster[0][1] == raster[1][1], "Standard math changed after loading cme-math")
+
+    def test_contour_integrals_across_all_four_styles(self):
+        # Separate the stems and the circles by ink color, then check the
+        # printed centers in points. A one-em horizontal correction cannot
+        # work across different glyph sizes.
+        src = self.manuscript("闭合积分", r"""% !TeX program = lualatex
+\documentclass[11pt,border=0pt]{standalone}
+\usepackage{cme-figure}
+\let\baseone\CMEint \let\basetwo\CMEiint \let\basethree\CMEiiint
+\renewcommand{\CMEint}{\color{red}\baseone}
+\renewcommand{\CMEiint}{\color{red}\basetwo}
+\renewcommand{\CMEiiint}{\color{red}\basethree}
+\newcommand{\cell}[2]{\hbox to 34pt{\hfil\vrule width0pt height19pt depth13pt $#1#2$\hfil}}
+\newcommand{\rowof}[1]{\hbox{\cell{#1}\CMEoint\cell{#1}\CMEoiint\cell{#1}\CMEoiiint}}
+\begin{document}
+\vbox{\offinterlineskip\rowof\displaystyle\rowof\textstyle
+  \rowof\scriptstyle\rowof\scriptscriptstyle}
+\end{document}
+""")
+        call(sys.executable, BUILD, "tex", src)
+        prefix = self.project / "rings"
+        call("pdftocairo", "-r", "1440", "-png", "-singlefile", self.out / "闭合积分.pdf", prefix)
+        with Image.open(prefix.with_suffix(".png")) as page:
+            for row in range(4):
+                for col in range(3):
+                    tile = page.crop((col * page.width // 3, row * page.height // 4,
+                                      (col + 1) * page.width // 3, (row + 1) * page.height // 4))
+                    red, green, _ = tile.convert("RGB").split()
+                    stems = ImageChops.subtract(red, green).point(lambda v: 255 if v > 128 else 0)
+                    ring = red.point(lambda v: 255 if v < 128 else 0)
+                    self.assertIsNotNone(stems.getbbox())
+                    self.assertIsNotNone(ring.getbbox())
+                    left, top, right, bottom = ring.getbbox()
+                    _, y0, _, y1 = stems.getbbox()
+                    y = (y0 + y1) // 2
+                    shafts = stems.crop((0, y - 2, tile.width, y + 2))
+                    x0, _, x1, _ = shafts.getbbox()
+                    context = (row, col)
+                    self.assertAlmostEqual(left + right, x0 + x1, delta=5, msg=context)
+                    self.assertAlmostEqual(top + bottom, y0 + y1, delta=7, msg=context)
+                    self.assertAlmostEqual(right - left, bottom - top, delta=2, msg=context)
+                    self.assertLess(left, x0, context)
+                    self.assertGreater(right, x1, context)
 
     def test_solid_styles_survive_export_to_strokes(self):
         source = self.manuscript("三维线型", r"""% !TeX program = lualatex

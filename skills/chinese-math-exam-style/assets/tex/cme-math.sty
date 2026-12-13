@@ -1,6 +1,6 @@
 % SPDX-License-Identifier: MIT
 \NeedsTeXFormat{LaTeX2e}[2021-06-01]
-\ProvidesPackage{cme-math}[2026/12/13 v0.2.0 Chinese school mathematics notation]
+\ProvidesPackage{cme-math}[2026/12/13 v0.2.1 Chinese school mathematics notation]
 \RequirePackage{iftex}
 \RequireLuaTeX
 \RequirePackage{amsmath,unicode-math,pict2e}
@@ -44,7 +44,25 @@
 \CME@integral{iint}{2}
 \CME@integral{iiint}{4}
 \CME@integral{iiiint}{6}
-\CME@integral{oint}{8}
-\CME@integral{oiint}{10}
-\CME@integral{oiiint}{12}
+% Draw a true circle on the measured upright operator, without changing the
+% advance, baseline or bounds of the glyph. Each math style has its own pen.
+\newsavebox{\CME@base}
+\newcommand{\CME@ring}[4]{%
+  \hbox{\sbox{\CME@base}{$\m@th#1#2$}%
+    \setlength{\unitlength}{#3}%
+    \rlap{\kern.5\wd\CME@base
+      \raise\dimexpr(\ht\CME@base-\dp\CME@base)/2\relax
+      \hbox{\begin{picture}(0,0)%
+        \linethickness{#4}\put(0,0){\circle{2}}%
+      \end{picture}}}%
+    \usebox{\CME@base}}}
+\newcommand{\CME@contour}[5]{%
+  \mathop{\mathchoice
+    {\CME@ring\displaystyle#1{#2}{.55pt}}%
+    {\CME@ring\textstyle#1{#3}{.50pt}}%
+    {\CME@ring\scriptstyle#1{#4}{.45pt}}%
+    {\CME@ring\scriptscriptstyle#1{#5}{.40pt}}}\nolimits}
+\NewDocumentCommand{\CMEoint}{}{\CME@contour\CMEint{.62ex}{.45ex}{.36ex}{.30ex}}
+\NewDocumentCommand{\CMEoiint}{}{\CME@contour\CMEiint{1ex}{.665ex}{.505ex}{.41ex}}
+\NewDocumentCommand{\CMEoiiint}{}{\CME@contour\CMEiiint{1.35ex}{.995ex}{.75ex}{.61ex}}
 \endinput
