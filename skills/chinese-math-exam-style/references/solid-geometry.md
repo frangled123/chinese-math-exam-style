@@ -4,7 +4,7 @@
 
 ## 从独立图开始
 
-用 LuaLaTeX 编译独立图，将同尺寸矢量 PDF 插入 XeLaTeX 主文。以下两条命令从技能目录运行，将产物放在工作项目中。
+用 LuaLaTeX 编译独立图，将同尺寸矢量 PDF 插入 LuaLaTeX 主文。以下两条命令从技能目录运行，将产物放在工作项目中。
 
 ```sh
 python3 scripts/build.py tex assets/examples/cone.tex --svg -o /path/to/project/out

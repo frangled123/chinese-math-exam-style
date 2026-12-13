@@ -41,9 +41,6 @@ def audit_pdf(path):
         if embedded and embedded.group(1) == "no":
             problems.append("字体未嵌入 " + row.split()[0])
     printed = run_tool("pdftotext", "-raw", "-enc", "UTF-8", path, "-")
-    for char, name in (("∥", "竖平行号"), ("≤", "横线小于等于号"), ("≥", "横线大于等于号")):
-        if char in printed:
-            notes.append(f"文本层含{name} {char}，对照实际字形和语义")
     if "\ufffd" in printed:
         notes.append("文本层存在替代字符，放大对应公式检查字形")
     return problems, notes

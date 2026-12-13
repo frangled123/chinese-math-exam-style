@@ -16,7 +16,7 @@ except ImportError:
 SKILL = Path(__file__).resolve().parents[1] / "skills" / "chinese-math-exam-style"
 BUILD = SKILL / "scripts" / "build.py"
 CHECK = SKILL / "scripts" / "check.py"
-PROGRAMS = ("xelatex", "lualatex", "pdftoppm", "pdftocairo", "pdfinfo", "pdftotext", "resvg")
+PROGRAMS = ("lualatex", "pdftoppm", "pdftocairo", "pdfinfo", "pdftotext", "resvg")
 
 
 def call(*args, success=True):
@@ -42,17 +42,15 @@ class PrintTests(unittest.TestCase):
         return source
 
     def test_symbols_agree_in_choices_lecture_and_standalone_figures(self):
-        symbols = (r"\textcolor{red}{$\parallel$}\quad\textcolor{green}{$\sim$}"
-                   r"\quad\textcolor{blue}{$\sim*$}\quad$\CMEvec{u},\iu,i,\uppi,\leqslant$")
+        symbols = (r"\textcolor{red}{$\CMEparallel$}\quad\textcolor{green}{$\CMEsim$}"
+                   r"\quad\textcolor{blue}{$\sim$}\quad$\CMEvec{u},\iu,i,\uppi,\leqslant$")
         contexts = {
-            "choice": (r"\documentclass[11pt,fontset=fandol]{exam-zh}\usepackage{cme-exam}",
-                       r"\begin{choices}\item " + symbols + r"\item $0$\end{choices}", "xelatex"),
+            "choice": (r"\documentclass[11pt]{cmeexam}",
+                       r"\begin{choices}\item " + symbols + r"\item $0$\end{choices}", "lualatex"),
             "lecture": (r"\documentclass[11pt,fontset=fandol]{ctexart}\usepackage{cme-math}",
-                        symbols, "xelatex"),
+                        symbols, "lualatex"),
             "figure": (r"\documentclass[11pt,border=3pt]{standalone}\usepackage{cme-figure}",
-                       symbols, "xelatex"),
-            "luafigure": (r"\documentclass[11pt,border=3pt]{standalone}\usepackage{cme-figure}",
-                          symbols, "lualatex"),
+                       symbols, "lualatex"),
         }
         baseline = None
         for name, (header, content, engine) in contexts.items():
@@ -64,7 +62,7 @@ class PrintTests(unittest.TestCase):
             for char in ("𝒖", "i", "𝑖", "π", "⩽", "∼"):
                 self.assertIn(char, printed, (name, char, printed))
             prefix = self.project / name
-            call("pdftoppm", "-r", "240", "-f", "1", "-l", "1", "-png", "-singlefile", pdf, prefix)
+            call("pdftoppm", "-r", "600", "-f", "1", "-l", "1", "-png", "-singlefile", pdf, prefix)
             with Image.open(prefix.with_suffix(".png")) as page:
                 channels = page.convert("RGB").split()
                 shapes = []
@@ -88,6 +86,25 @@ class PrintTests(unittest.TestCase):
                     area = ImageChops.lighter(first, second).histogram()[255]
                     overlap = ImageChops.darker(first, second).histogram()[255]
                     self.assertGreater(overlap / area, 0.69, name)
+
+    def test_standard_commands_match_unicode_math(self):
+        formula = (r"$a\sim b,\ x\parallel y,\ c\cong d,\ a\le b\ge c,\ u\leq v\geq w,"
+                   r"A\subseteq B,\ A\cap B,\ A\cup B,\ \vec{x},\ \partial,\ \frac12,\ \int_0^1f(x)\,dx$")
+        raster = []
+        for name, packages in (
+            ("standard", r"\usepackage{amsmath,unicode-math}"
+             r"\setmathfont{XITSMath-Regular.otf}"),
+            ("extended", r"\usepackage{cme-math}"),
+        ):
+            src = self.manuscript(name, r"\documentclass[11pt,border=3pt]{standalone}"
+                                  + packages + r"\begin{document}" + formula + r"\end{document}")
+            call(sys.executable, BUILD, "tex", src)
+            prefix = self.project / name
+            call("pdftoppm", "-r", "240", "-png", "-singlefile", self.out / (name + ".pdf"), prefix)
+            with Image.open(prefix.with_suffix(".png")) as page:
+                raster.append((page.size, page.tobytes()))
+        self.assertEqual(raster[0][0], raster[1][0])
+        self.assertTrue(raster[0][1] == raster[1][1], "Standard math changed after loading cme-math")
 
     def test_solid_styles_survive_export_to_strokes(self):
         source = self.manuscript("三维线型", r"""% !TeX program = lualatex

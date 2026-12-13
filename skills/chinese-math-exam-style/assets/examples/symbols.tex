@@ -1,6 +1,5 @@
-% !TEX program = xelatex
-\documentclass[a4paper,11pt,oneside,fontset=fandol]{exam-zh}
-\usepackage{cme-exam}
+% !TeX program = lualatex
+\documentclass[a4paper,11pt,oneside]{cmeexam}
 \usepackage{array,booktabs,tabularx}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \begin{document}
@@ -16,10 +15,14 @@
  & 单字母向量用粗斜体，零向量中的零用粗正体．\\
 排列、组合 & $\CMEperm{5}{2}=20$，$\CMEcomb{5}{2}=10$
  & 下标为总数，上标为所取个数．\\
-平行与相似 & $\ell\parallel m$，$\triangle ABC\sim\triangle DEF$
- & 斜平行号表示平行．只有几何相似写 \texttt{\string\sim}．\\
-普通波浪号 & $X\sim* \mathcal{N}(0,1)$\newline $\sin x\sim* x\quad(x\to0)$
- & 一般等价、分布、渐近等关系默认写 \texttt{\string\sim*}．\\
+平行与相似 & $\ell\CMEparallel m$，$\triangle ABC\CMEsim\triangle DEF$
+ & 斜平行号表示平行．只有几何相似写 \texttt{\string\CMEsim}．\\
+几何全等 & $\triangle ABC\CMEcong\triangle DEF$
+ & 几何全等写 \texttt{\string\CMEcong}．\\
+标准关系 & $a\sim b$，$a\parallel b$，$A\cong B$，$x\le y$，$u\ge v$
+ & 标准命令保留原字形．\\
+普通波浪号 & $X\sim \mathcal{N}(0,1)$\newline $\sin x\sim x\quad(x\to0)$
+ & 一般等价、分布、渐近等关系默认写 \texttt{\string\sim}．\\
 不等关系 & $0\leqslant x\leqslant1$，$y\geqslant0$
  & 两种非严格不等号均用斜线字形．\\
 包含关系 & $\{1\}\subset\{1,2\}$，$A\subseteq A$
@@ -28,7 +31,7 @@
  & 取整符号与区间的方括号按含义区分．\\
 对数与反函数 & $\lg 100=2$，$\ln\eu=1$，$\arcsin1=\dfrac{\uppi}{2}$
  & 常用对数底为 $10$，反三角函数取主值．\\
-积分与微分 & $\displaystyle\int_0^1 2x\dif x=1$
+积分与微分 & $\displaystyle\CMEint_0^1 2x\dif x=1$
  & 积分号直立，微分算子也用正体．\\
 \bottomrule
 \end{tabularx}

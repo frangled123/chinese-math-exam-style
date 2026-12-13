@@ -4,8 +4,8 @@
 
 | 使用范围 | 依赖 |
 | --- | --- |
-| 编译工具 | Python 3.9 或更高版本、TeX Live/MacTeX。试卷与平面图使用 XeLaTeX，三维图使用 LuaLaTeX。 |
-| 文档与字形 | `exam-zh`、`ctex`、`unicode-math`、`cmupint`、`standalone`、PGF/TikZ，配 TeX Gyre Termes、XITS 和 Fandol。试卷与讲义接入方式见排版说明。 |
+| 编译工具 | Python 3.9 或更高版本、TeX Live/MacTeX。所有稿件用 LuaLaTeX（LuaHBTeX），需安装 LuaTeX-ja。 |
+| 文档与字形 | `exam-zh` 中的 `exam-zh-choices`、`ctex`、`unicode-math`、`pict2e`、`cmupint` 字体、`geometry`、`fancyhdr`、`enumitem`、`multicol`、`standalone`、PGF/TikZ，配 TeX Gyre Termes、XITS 和 Fandol。试卷与讲义接入方式见排版说明。 |
 | 立体图 | `lua-tikz3dtools` 提供投影所用的矩阵和向量。绘图模型和按遮挡分段的扩展随本技能提供。 |
 | PDF 与 SVG | Poppler 负责 PDF 信息、字体、文字提取和单图 SVG 导出。单独生成 PDF 时只需相应的 TeX 环境。 |
 | 可选墨迹检查 | `resvg` 与 Pillow；用于逐图比较标签与描边。 |

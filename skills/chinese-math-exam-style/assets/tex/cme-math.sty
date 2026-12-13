@@ -1,31 +1,50 @@
 % SPDX-License-Identifier: MIT
 \NeedsTeXFormat{LaTeX2e}[2021-06-01]
-\ProvidesPackage{cme-math}[2026/12/03 Chinese school mathematics notation]
-\RequirePackage{amsmath}
-\@ifclassloaded{exam-zh}{}{%
-  \RequirePackage{unicode-math}
-  \unimathsetup{math-style=ISO,bold-style=ISO,partial=upright}
-  \setmathfont{XITSMath-Regular.otf}[StylisticSet=8]
-  % The published symbols package supplies the same similarity and congruence
-  % signs as the exam class. Load it after unicode-math in other classes.
-  \RequirePackage{exam-zh-symbols}
-}
-\RequirePackage[nolimits]{cmupint}
+\ProvidesPackage{cme-math}[2026/12/13 v0.2.0 Chinese school mathematics notation]
+\RequirePackage{iftex}
+\RequireLuaTeX
+\RequirePackage{amsmath,unicode-math,pict2e}
+\setmathfont{XITSMath-Regular.otf}
 
+% Keep the standard Unicode math commands intact, including \sim and \cong.
+\providecommand{\eu}{\symup{e}}
+\providecommand{\iu}{\symup{i}}
+\providecommand{\uppi}{\symup{\pi}}
 \providecommand{\dif}{\mathop{}\!\mathrm{d}}
 \NewDocumentCommand{\CMEperm}{mm}{\mathrm{A}_{#1}^{#2}}
 \NewDocumentCommand{\CMEcomb}{mm}{\mathrm{C}_{#1}^{#2}}
 \NewDocumentCommand{\CMEvec}{m}{\symbfit{#1}}
 \NewDocumentCommand{\CMEzero}{}{\symbfup{0}}
 \NewDocumentCommand{\CMEfloor}{m}{\left\lfloor#1\right\rfloor}
+\NewDocumentCommand{\CMEparallel}{}{\mathrel{/\mskip-2.5mu/}}
 
-\AddToHook{begindocument/end}{%
-  \renewcommand{\uppi}{\symup{\pi}}%
-  \renewcommand{\parallel}{\mathrel{/\mskip-2.5mu/}}%
-  \let\leq\leqslant \let\le\leqslant
-  \let\geq\geqslant \let\ge\geqslant
-  % Preserve any font/language initialization already installed on these hooks.
-  \everymath\expandafter{\the\everymath\displaystyle}%
-  \everydisplay\expandafter{\the\everydisplay\displaystyle}%
-}
+% Draw in units of 1/100 em. Scale both the path and its stroke for scripts.
+\newcommand{\CME@wave}[3]{%
+  \vcenter{\hbox{\setlength{\unitlength}{#1}%
+    \begin{picture}(100,#2)(0,\numexpr50-#2\relax)
+      \linethickness{5\unitlength}\roundcap
+      \cbezier(28,43)(-1,56)(-3,4)(22,4)
+      \cbezier(22,4)(43,4)(57,46)(78,46)
+      \cbezier(78,46)(103,46)(101,-6)(72,7)
+      #3%
+    \end{picture}}}}
+\newcommand{\CME@relation}[2]{\mathrel{\mathchoice
+  {\CME@wave{.01em}{#1}{#2}}{\CME@wave{.01em}{#1}{#2}}%
+  {\CME@wave{.007em}{#1}{#2}}{\CME@wave{.005em}{#1}{#2}}}}
+\NewDocumentCommand{\CMEsim}{}{\CME@relation{50}{}}
+\NewDocumentCommand{\CMEcong}{}{\CME@relation{78}{%
+  \Line(6,-10)(94,-10)\Line(6,-25)(94,-25)}}
+
+% Import just the font. Loading cmupint.sty would replace standard integrals.
+\DeclareSymbolFont{CMEupright}{U}{cmupint}{m}{n}
+\newcommand{\CME@integral}[2]{%
+  \expandafter\DeclareMathSymbol\csname CME@#1op\endcsname{\mathop}{CMEupright}{#2}%
+  \expandafter\newcommand\csname CME#1\endcsname{\csname CME@#1op\endcsname\nolimits}}
+\CME@integral{int}{0}
+\CME@integral{iint}{2}
+\CME@integral{iiint}{4}
+\CME@integral{iiiint}{6}
+\CME@integral{oint}{8}
+\CME@integral{oiint}{10}
+\CME@integral{oiiint}{12}
 \endinput

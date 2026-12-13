@@ -1,6 +1,6 @@
 ---
 name: chinese-math-exam-style
-description: 排版中文中学数学试卷、解答和讲义，用 LaTeX 绘制可编辑的平面、函数与立体几何图，或校核已有 PDF 的数学符号、标签和遮挡。适用于中文数学考试印刷风格、图形选项和单题配图。
+description: 排版中文中学数学试卷、解答和讲义，用 LuaLaTeX 绘制可编辑的平面、函数与立体几何图，或校核已有 PDF 的数学符号、标签和遮挡。适用于中文数学考试印刷风格、图形选项和单题配图。
 license: MIT
 ---
 
@@ -8,11 +8,16 @@ license: MIT
 
 按用户提供的题面、题型和目的选择入口。所有路径均相对此技能目录。新稿保存在用户的项目中，编译脚本会从所在技能目录加载样式与三维模块。
 
-**数学波浪关系默认写 `\sim*`，只有几何相似才写 `\sim`。** 等价关系、概率分布和渐近关系均用带星号的普通波浪号。题干、选项、解答和独立图内采用同一写法。
+**v0.2.0 全部使用 LuaLaTeX。保留 LaTeX 标准命令的含义与字形。**
+
+- 概率分布、渐近等价和普通关系写 `\sim`。几何相似必须写 `\CMEsim`，几何全等写 `\CMEcong`，几何斜平行写 `\CMEparallel`。适用于题干、小问、选项、答案、解析、表格及图内标记。
+- 直立积分用 `\CMEint`，微分用 `\dif`。斜线不等号直接写 `\leqslant`、`\geqslant`。禁止用宏重定义标准符号来套用考试样式。
+- 先判断原稿的数学语义。普通 LaTeX 中的 `\sim` 不自动改写。已确认使用 v0.1.0 的旧稿按[迁移说明](references/migration.md)处理。上下文不足时保留原稿，标明需要核对的题号。
 
 | 当前工作 | 使用方法 |
 | --- | --- |
 | 排一份试卷或解答册 | 从 `assets/examples/exam.tex` 或 `solutions.tex` 取版式。对照[排版与符号](references/typography.md)保留题号、填空、选项及每问的作答对象，分别生成学生用卷和解答。 |
+| 排答题卡 | 按 `assets/examples/answersheet.tex` 逐题核对选项、空数及作答区，使用 `cme-answersheet` 保存纸面坐标。 |
 | 给已有讲义统一记号或插图 | 保留原文档类、标题和页面设置，接入 `cme-math`，参看 `assets/examples/handout.tex`。需要图时按原尺寸嵌入生成的 PDF。 |
 | 画平面几何、函数或图形选项 | 读[平面配图与标签](references/plane-geometry.md)，从 `plane.tex`、`function.tex` 或 `option-a.tex` 选接近的模型。把题设中的几何关系落实为坐标或构造，再设定显示范围和标签。 |
 | 画多面体或回转体 | 读[立体几何与消隐](references/solid-geometry.md)。输入三维点、遮挡面和边，选择投影，按深度自动拆分虚实。圆锥例中的 22° 是一次视角选择。 |
@@ -28,7 +33,7 @@ python3 "$SKILL/scripts/build.py" samples 我的试排
 python3 "$SKILL/scripts/check.py" 我的试排/out
 ```
 
-只编当前任务需要的稿件时可直接处理已有源文件。三维图首行写 `% !TeX program = lualatex`，平面图和试卷默认 XeLaTeX。`-I` 指向已经编好的配图目录。
+只编当前任务需要的稿件时可直接处理已有源文件。试卷、答题卡、讲义和独立图均可在首行写 `% !TeX program = lualatex`。`-I` 指向已经编好的配图目录。
 
 ```sh
 python3 "$SKILL/scripts/build.py" tex 图.tex --svg -o 成品/图件

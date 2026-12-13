@@ -1,0 +1,16 @@
+% SPDX-License-Identifier: MIT
+\NeedsTeXFormat{LaTeX2e}[2021-06-01]
+\ProvidesPackage{cme-answersheet}[2026/12/13 v0.2.0 Printable response sheets]
+\RequirePackage{graphicx,xcolor}
+\newsavebox{\CME@label}
+% Coordinates in mm from top left. Keep the height centred while fitting a label.
+\newcommand{\CMElabel}[7]{%
+  \sbox{\CME@label}{\color[gray]{#5}\fontsize{#6mm}{#6mm}\selectfont #7}%
+  \put(#1,-#2){\makebox(#3,0)[#4]{%
+    \ifdim\wd\CME@label>#3mm\resizebox{#3mm}{!}{\usebox{\CME@label}}%
+    \else\usebox{\CME@label}\fi}}}
+\newcommand{\CMEanswerpage}[1]{%
+  \thispagestyle{empty}%
+  \AddToHookNext{shipout/foreground}{\begingroup\setlength{\unitlength}{1mm}#1\endgroup}%
+  \null\clearpage}
+\endinput

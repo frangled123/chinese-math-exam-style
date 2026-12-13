@@ -14,8 +14,8 @@ import tempfile
 SKILL = Path(__file__).resolve().parents[1]
 EXAMPLES = SKILL / "assets" / "examples"
 FIGURES = ("plane", "function", "option-a", "option-b", "option-c", "option-d", "cone", "occlusion")
-DOCUMENTS = ("exam", "solutions", "handout", "symbols")
-ENGINES = ("xelatex", "lualatex")
+DOCUMENTS = ("exam", "solutions", "handout", "symbols", "answersheet")
+ENGINES = ("lualatex",)
 MAGIC = re.compile(r"^\s*%\s*!TeX\s+(?:TS-)?program\s*=\s*(xelatex|lualatex)\s*$", re.I | re.M)
 
 
@@ -65,7 +65,9 @@ def compile_source(source, products, logs, failures, includes, engine=None, svg=
         raise ValueError(f"需要 .tex 稿件：{source}")
     if engine is None:
         magic = MAGIC.search(source.read_text(encoding="utf-8")[:3000])
-        engine = magic.group(1).lower() if magic else "xelatex"
+        if magic and magic.group(1).lower() != "lualatex":
+            raise ValueError("请把旧稿迁移到 LuaLaTeX，或用 v0.1.0 构建 XeLaTeX 稿。")
+        engine = "lualatex"
     env = tex_environment(includes)
     with tempfile.TemporaryDirectory(prefix="cme-tex-") as directory:
         work = Path(directory)
@@ -85,7 +87,7 @@ def compile_source(source, products, logs, failures, includes, engine=None, svg=
                 raise ValueError(f"{source.name} 编译失败。完整记录 {diagnostic}\n{tail}")
             log = log_file.read_text(encoding="utf-8", errors="replace")
             rerun = "Rerun to get" in log or "Rerun LaTeX" in log
-            if (svg or iteration >= 1) and not rerun:
+            if not rerun:
                 break
         pdf = work / (source.stem + ".pdf")
         if not pdf.is_file():
@@ -138,7 +140,7 @@ def build_samples(project, output):
         for result in sorted(stage.rglob("*")):
             if result.is_file():
                 publish_file(result, output / result.relative_to(stage))
-    print(f"试卷、解答、讲义和符号印样：{output}\n单图 PDF 与 SVG：{output / 'figures'}")
+    print(f"试卷、解答、答题卡、讲义和符号印样：{output}\n单图 PDF 与 SVG：{output / 'figures'}")
 
 
 def main():
