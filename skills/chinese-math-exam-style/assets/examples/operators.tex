@@ -1,0 +1,89 @@
+% !TeX program = lualatex
+\documentclass[a4paper,11pt,oneside]{cmeexam}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{174C59}
+\definecolor{hint}{HTML}{476570}
+\newcommand{\plate}[2]{\noindent{\sffamily\bfseries\color{ink}CME\quad / \quad #1}%
+  \hfill{\small\color{hint}数学排版印样\quad v0.4.0}\par
+  \vspace{3mm}{\huge\bfseries #2\par}\vspace{3mm}{\color{ink}\hrule height.7pt}\par}
+\newcommand{\topic}[2]{\par\vspace{3mm}{\large\bfseries\color{ink}#1}\par
+  \smallskip{\small\color{hint}#2\par}}
+\begin{document}
+\pagestyle{empty}\setlength{\parindent}{0pt}
+\plate{01}{上下限跟随各自的运算符}
+\topic{积分区间与积分域}{同一三角形区域，左式共享一个积分域，右式的两次积分各有一对上下限。}
+设 $D=\CMEset{(x,y)\mid 0\leqslant y\leqslant x\leqslant1}$，$f$ 在 $D$ 上连续，则
+\[
+ \CMEiint_D f(x,y)\dif x\dif y =
+ \CMEint_0^1\CMEint_0^x f(x,y)\dif y\dif x\text{．}
+\]
+\[
+ \CMEiiint_{\Omega}\rho\dif V\qquad
+ \CMEiiiint_{U}g\dif w\dif x\dif y\dif z\qquad
+ \CMEint_a^b\CMEiint_{D_t}f(x,y,t)\dif x\dif y\dif t
+\]
+\topic{闭合曲线、闭合曲面与闭合三重积分}{上排短记号在右下。下排长条件居中，保留原来的积分方向。}
+\[
+ \CMEoint_{\partial D}(P\dif x+Q\dif y)\qquad
+ \CMEoiint_{\partial\Omega}\CMEvec{F}\cdot\dif\CMEvec{S}\qquad
+ \CMEoiiint_{\partial M}\omega
+\]
+\[
+ \CMEoint_{|z-z_0|=r}g(z)\dif z\qquad
+ \CMEoiint_{x^2+y^2+z^2=R^2}\CMEvec{F}\cdot\dif\CMEvec{S}\qquad
+ \CMEoiiint_{w^2+x^2+y^2+z^2=R^2}\omega
+\]
+\topic{范围与条件}{把求和、连乘、集合运算、极限和最值的条件放在符号正下方。}
+\[
+ \sum_{\substack{1\leqslant i<j\leqslant n\\ i+j=m}}a_i a_j\quad
+ \prod_{k=1}^{n}(1+x_k)\quad\bigcup_{j=1}^{n}A_j\quad
+ \bigcap_{j=1}^{n}B_j\quad\bigoplus_{i=1}^{n}V_i\quad\bigotimes_{k=1}^{n}W_k
+\]
+\[
+ \lim_{x\to0^+}x\ln x\quad
+ \limsup_{n\to+\infty}a_n\quad\max_{x\in D} f(x)\quad\inf_{x\in E} f(x)
+ \quad\operatorname*{arg\,min}_{x\in E}\CMEnorm{Ax-b}^2
+\]
+\topic{混合排法}{行内可写 $\displaystyle\CMEint_0^1 t^2\dif t$。较长的式子也可单独成行。}
+\[
+ \lim_{n\to+\infty}\sum_{k=1}^n\CMEint_0^1 x^{k-1}(1-x)\dif x=1\text{．}
+\]
+\newpage
+\plate{02}{繁分数、角标与无穷方向}
+\topic{多层分式}{从外到内为当前字号的 100\%、88\%、80\%，更深处保持 80\%。主分数线加长、加粗。}
+\[
+ \CMEfrac{1+\CMEfrac{1}{n}}{1+\CMEfrac{1}{n+\CMEfrac{1}{n+\CMEfrac{1}{n}}}}
+ \qquad
+ \CMEfrac{\CMEint_0^1 t\dif t}{1+\CMEfrac{\sum_{k=1}^n k}{1+\CMEint_0^1 t^2\dif t}}
+ \qquad
+ \CMEtallint_0^1\CMEbody{\CMEfrac{1+\CMEfrac{t}{2}}{1+t^2}}\dif t
+\]
+\topic{含运算符的指数与下标}{比较同层的字母 $m$。积分、求和保留展示字形并跟随本层普通角标字号。}
+\[
+ x^m\quad x^{\CMEupper{m+\CMEint_0^1 t\dif t}}\qquad
+ x^{a^m}\quad x^{a^{\CMEupper{m+\CMEint_0^1 t\dif t}}}\qquad
+ F_{\CMElower{\CMEint_0^1 f(t)\dif t}}(x)
+\]
+\[
+ x^{\CMEupper{\sum_{k=1}^n a_k}}\qquad
+ \CMEint_{\CMElower{\CMEint_0^1 t^2\dif t}}^{\CMEupper{\CMEint_0^1 t\dif t}}\eu^u\dif u
+ \qquad
+ \CMEint_0^{\CMEupper{\sum_{k=1}^n a_k}}f(t)\dif t
+\]
+\topic{行内自然指数}{两种写法均可。根据上下行的留白、栏宽和原题要求选择。}
+设 $f$ 在 $[0,1]$ 上连续，可以写
+$\displaystyle F(x)=\eu^{\CMEupper{-\CMEint_0^x f(t)\dif t}}$，
+也可以写 $\displaystyle F(x)=\exp\left\{-\CMEint_0^x f(t)\dif t\right\}$．
+\topic{无穷大与方向}{正负方向写全。数列与级数也标明正号。范数下标没有方向。}
+\[
+ \lim_{n\to+\infty}\frac1n=0,\qquad
+ \sum_{k=1}^{+\infty}\frac1{2^k}=1,\qquad
+ \prod_{k=2}^{+\infty}\left(1-\frac1{k^2}\right)=\frac12
+\]
+\[
+ \lim_{x\to0^-}\frac1x=-\infty,\qquad
+ \lim_{x\to0^+}\frac1x=+\infty,\qquad
+ \lim_{x\to0}\left|\frac1x\right|=+\infty,\qquad
+ \CMEnorm{x}_\infty=\max_{1\leqslant i\leqslant n}|x_i|
+\]
+\end{document}

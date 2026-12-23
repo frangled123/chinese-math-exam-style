@@ -10,18 +10,22 @@ An AI skill for typesetting Chinese school and university math exams, worked sol
 | Consistent notation across handouts and exams | [Sample handout](previews/handout.pdf) · [Printed notation guide](previews/symbols.pdf) |
 | Projection and hidden lines | [Cone viewed at 22° elevation](previews/cone.svg) · [Stepped solid with a partly hidden edge](previews/occlusion.svg) |
 
-## Upgrading to v0.3.0
+## Upgrading to v0.4.0
+
+[Operators and fractions](previews/operators.pdf) · [Editable TeX](skills/chinese-math-exam-style/assets/examples/operators.tex)
+
+Compound fractions use 100%, 88% and then 80% of local size. Operators in scripts retain their display shape at the font’s native script size. Closed integrals use side labels for short boundaries and centered labels for long conditions. Write explicit signs for directional infinity, including series and sequences. Preserve original definitions and non-directional symbols.
 
 [Subject specimens](previews/subjects.pdf) · [Command catalog](skills/chinese-math-exam-style/assets/commands.json)
 
-The `cme-math` entry point now loads five modules. Load `cme-symbols`, `cme-geometry`, `cme-calculus`, `cme-algebra` or `cme-probability` separately for a smaller setup. Keep the whole style directory together. Use `\CMEpartial` for upright partial derivatives while preserving native `\partial` for boundaries. Multiple CME integrals use centered limits in display style. Use `\nolimits` to retain side labels.
+The `cme-math` entry point now loads five modules. Load `cme-symbols`, `cme-geometry`, `cme-calculus`, `cme-algebra` or `cme-probability` separately for a smaller setup. Keep the whole style directory together. Use `\CMEpartial` for upright partial derivatives while preserving native `\partial` for boundaries. Ordinary multiple CME integrals use centered limits in display style. Use `\nolimits` to retain side labels.
 
 
 Use LuaLaTeX with the `cmeexam` class built on `ctexart` and `exam-zh-choices`. Standard math commands keep their Unicode math behavior. For manuscripts written specifically for v0.1.0, change geometric `\sim` to `\CMEsim` and ordinary `\sim*` to `\sim` in a single pass. Check the mathematical context before editing other sources. See the [migration guide](skills/chinese-math-exam-style/references/migration.md) or keep using [v0.1.0](https://github.com/frangled123/chinese-math-exam-style/releases/tag/v0.1.0).
 
 ## Install and use the skill
 
-Download and unzip the skill archive. Place the extracted `chinese-math-exam-style` folder in your Codex user skills directory, usually `~/.codex/skills/`. If you cloned this repository, copy `skills/chinese-math-exam-style` instead. With another AI that can read local files, ask it to read `SKILL.md` in the extracted folder before giving it your problems. The skill instructions and sample materials are in Chinese. [Download the v0.3.0 skill archive](https://github.com/frangled123/chinese-math-exam-style/releases/download/v0.3.0/chinese-math-exam-style-v0.3.0.zip)
+Download and unzip the skill archive. Place the extracted `chinese-math-exam-style` folder in your Codex user skills directory, usually `~/.codex/skills/`. If you cloned this repository, copy `skills/chinese-math-exam-style` instead. With another AI that can read local files, ask it to read `SKILL.md` in the extracted folder before giving it your problems. The skill instructions and sample materials are in Chinese. [Download the v0.4.0 skill archive](https://github.com/frangled123/chinese-math-exam-style/releases/download/v0.4.0/chinese-math-exam-style-v0.4.0.zip)
 
 In a new Codex session, try either of these prompts.
 
@@ -40,7 +44,7 @@ python3 "$SKILL/scripts/build.py" samples my-exam
 python3 "$SKILL/scripts/check.py" my-exam/out
 ```
 
-The editable manuscripts are in `my-exam`. The `out` folder contains six PDFs covering the exam, solutions, answer sheet, handout, notation guide and subject specimens. The `out/figures` folder contains eight diagrams in both PDF and SVG. You can also point `SKILL` at the extracted skill folder. To build your own figure and include it in an exam, run these commands with your filenames.
+The editable manuscripts are in `my-exam`. The `out` folder contains seven PDFs covering the exam, solutions, answer sheet, handout, notation guide, subject specimens and operators. The `out/figures` folder contains eight diagrams in both PDF and SVG. You can also point `SKILL` at the extracted skill folder. To build your own figure and include it in an exam, run these commands with your filenames.
 
 ```sh
 python3 "$SKILL/scripts/build.py" tex diagram.tex --svg -o output/figures

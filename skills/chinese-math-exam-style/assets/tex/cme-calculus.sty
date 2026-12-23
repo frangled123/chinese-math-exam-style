@@ -1,6 +1,6 @@
 % SPDX-License-Identifier: MIT
 \NeedsTeXFormat{LaTeX2e}[2021-06-01]
-\ProvidesPackage{cme-calculus}[2026/12/13 v0.3.0 Calculus and vector analysis]
+\ProvidesPackage{cme-calculus}[2026/12/23 v0.4.0 Calculus and vector analysis]
 \RequirePackage{cme-symbols}
 \RequirePackage{pict2e}
 \NewDocumentCommand{\CMEpartial}{}{\symup{\partial}}
@@ -27,6 +27,60 @@
 \CME@integral{iint}{2}{\displaylimits}
 \CME@integral{iiint}{4}{\displaylimits}
 \CME@integral{iiiint}{6}{\displaylimits}
+% Closed integrals: only inspect an immediately following subscript.
+% An explicit limits directive wins. Never change the path or orientation.
+\ExplSyntaxOn
+\cs_new_protected:Npn \CME@placeclosed #1 {
+  \regex_match:nnTF { [=<>] | \c{le|leq|leqslant|ge|geq|geqslant|in|mid|substack} } {#1}
+    { \limits } { \nolimits }
+}
+\ExplSyntaxOff
+\newcommand{\CME@closedsub}{\@ifnextchar_{\CME@readclosed}{\nolimits}}
+\def\CME@readclosed_#1{\CME@placeclosed{#1}_{#1}}
+
+% Keep the parent math axis fixed, even for asymmetric fractions.
+\RequirePackage{graphicx}
+\newcount\CME@level
+\newcommand{\CME@part}[2]{\advance\CME@level by 1\relax
+  \displaystyle\mkern#1mu #2\mkern#1mu}
+\newcommand{\CME@scaled}[2]{\mathord{\hbox{%
+  \dimen@=\Umathaxis\displaystyle
+  \raise\dimexpr\dimen@-#1\dimen@\relax\hbox{\scalebox{#1}{$\m@th\displaystyle #2$}}}}}
+\NewDocumentCommand{\CMEfrac}{mm}{%
+  \ifcase\CME@level
+    \genfrac{}{}{\dimexpr\Umathfractionrule\displaystyle*6/5\relax}{0}%
+      {\CME@part{5}{#1}}{\CME@part{5}{#2}}%
+  \or\CME@scaled{.88}{\dfrac{\CME@part{2.5}{#1}}{\CME@part{2.5}{#2}}}%
+  \or\CME@scaled{.90909}{\dfrac{\CME@part{0}{#1}}{\CME@part{0}{#2}}}%
+  \else\dfrac{\CME@part{0}{#1}}{\CME@part{0}{#2}}\fi}
+
+% The delimiter, not the integral, follows the full integrand height.
+\NewDocumentCommand{\CMEtallint}{}{%
+  \mathop{\vcenter{\hbox{\scalebox{1.06}[1.42]{$\m@th\displaystyle\CMEint$}}}}\nolimits}
+\NewDocumentCommand{\CMEbody}{m}{%
+  \left(\vcenter{\hbox{$\m@th\displaystyle #1$}}\right)}
+
+% Display glyphs at the current font's real script size. Nested labels
+% use the parent scriptscript size. This size table lives inside one box.
+\newcommand{\CME@scriptbox}[3]{\mkern1.8mu\hbox{%
+  \dimen@=#1ex\relax
+  \edef\CME@size{\strip@pt\Umathquad#2}%
+  \edef\CME@minsize{\strip@pt\Umathquad\scriptscriptstyle}%
+  \setbox\z@=\hbox{%
+    \fontsize{\CME@size}{\CME@size}\selectfont
+    \expandafter\edef\csname S@\f@size\endcsname{%
+      \gdef\noexpand\tf@size{\f@size}%
+      \gdef\noexpand\sf@size{\CME@minsize}%
+      \gdef\noexpand\ssf@size{\CME@minsize}}%
+    $\m@th\displaystyle #3$}%
+  \ifdim\dimen@<0pt\ht\z@=\dimexpr\ht\z@-\dimen@\relax
+  \else\dp\z@=\dimexpr\dp\z@+\dimen@\relax\fi\box\z@}}
+\newcommand{\CME@script}[2]{%
+  \ifnum\mathstyle>5\relax\CME@scriptbox{#1}{\scriptscriptstyle}{#2}%
+  \else\CME@scriptbox{#1}{\scriptstyle}{#2}\fi}
+\NewDocumentCommand{\CMEupper}{m}{\CME@script{.84}{#1}}
+\NewDocumentCommand{\CMElower}{m}{\CME@script{-.78}{#1}}
+
 % Draw a true circle on the measured upright operator, without changing the
 % advance, baseline or bounds of the glyph. Each math style has its own pen.
 \newsavebox{\CME@base}
@@ -45,7 +99,7 @@
     {\CME@ring\textstyle#1{#3}{.50pt}}%
     {\CME@ring\scriptstyle#1{#4}{.45pt}}%
     {\CME@ring\scriptscriptstyle#1{#5}{.40pt}}}#6}
-\NewDocumentCommand{\CMEoint}{}{\CME@contour\CMEint{.62ex}{.45ex}{.36ex}{.30ex}{\nolimits}}
-\NewDocumentCommand{\CMEoiint}{}{\CME@contour\CMEiint{1ex}{.665ex}{.505ex}{.41ex}{\displaylimits}}
-\NewDocumentCommand{\CMEoiiint}{}{\CME@contour\CMEiiint{1.35ex}{.995ex}{.75ex}{.61ex}{\displaylimits}}
+\NewDocumentCommand{\CMEoint}{}{\CME@contour\CMEint{.62ex}{.45ex}{.36ex}{.30ex}{\CME@closedsub}}
+\NewDocumentCommand{\CMEoiint}{}{\CME@contour\CMEiint{1ex}{.665ex}{.505ex}{.41ex}{\CME@closedsub}}
+\NewDocumentCommand{\CMEoiiint}{}{\CME@contour\CMEiiint{1.35ex}{.995ex}{.75ex}{.61ex}{\CME@closedsub}}
 \endinput

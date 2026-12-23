@@ -1,6 +1,6 @@
 # 数学命令参考手册
 
-v0.3.0 共 70 个入口。加载 `cme-math` 可使用全部入口，也可单独加载对应模块。每个学科模块按需引入通用符号。示例放入数学环境，花括号包住必需参数。
+v0.4.0 共 75 个入口。加载 `cme-math` 可使用全部入口，也可单独加载对应模块。每个学科模块按需引入通用符号。示例放入数学环境，花括号包住必需参数。
 
 偏导和增量的专用字形分别是 `\CMEpartial` 与 `\CMEDelta`。原生 `\partial`、`\Delta` 不受影响。导数命令的可选方括号表示阶数，根式的可选方括号表示根指数。转置和伴随为后缀。
 
@@ -65,6 +65,13 @@ v0.3.0 共 70 个入口。加载 `cme-math` 可使用全部入口，也可单独
 | `\CMEoint` | 闭合曲线积分 | `\CMEoint_L` |
 | `\CMEoiint` | 闭合曲面积分 | `\CMEoiint_\Sigma` |
 | `\CMEoiiint` | 带圈三重积分 | `\CMEoiiint_V` |
+| `\CMEfrac` | 繁分数 | `\CMEfrac{1}{1+\CMEfrac{1}{n}}` |
+| `\CMEupper` | 含大运算符的上标 | `x^{\CMEupper{\sum_{k=1}^n a_k}}` |
+| `\CMElower` | 含大运算符的下标 | `F_{\CMElower{\CMEint_0^1 t\dif t}}(x)` |
+| `\CMEtallint` | 高分式前的定高积分号 | `\CMEtallint_0^1\CMEbody{\CMEfrac{t}{1+t^2}}\dif t` |
+| `\CMEbody` | 居中并加圆括号的被积式 | `\CMEbody{\CMEfrac{a}{b}}` |
+
+[繁分数、角标、积分与方向的用法](operators.md)
 
 ## 线性代数　`cme-algebra`
 

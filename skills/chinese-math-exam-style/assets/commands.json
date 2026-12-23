@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "modules": {
     "symbols": "通用",
     "geometry": "几何",
@@ -339,6 +339,41 @@
       "args": 0,
       "sample": "\\CMEoiiint_V",
       "web": "@glyph"
+    },
+    "CMEfrac": {
+      "module": "calculus",
+      "label": "繁分数",
+      "args": 2,
+      "sample": "\\CMEfrac{1}{1+\\CMEfrac{1}{n}}",
+      "web": "\\dfrac{\\displaystyle #1}{\\displaystyle #2}"
+    },
+    "CMEupper": {
+      "module": "calculus",
+      "label": "含大运算符的上标",
+      "args": 1,
+      "sample": "x^{\\CMEupper{\\sum_{k=1}^n a_k}}",
+      "web": "{\\displaystyle #1}"
+    },
+    "CMElower": {
+      "module": "calculus",
+      "label": "含大运算符的下标",
+      "args": 1,
+      "sample": "F_{\\CMElower{\\CMEint_0^1 t\\dif t}}(x)",
+      "web": "{\\displaystyle #1}"
+    },
+    "CMEtallint": {
+      "module": "calculus",
+      "label": "高分式前的定高积分号",
+      "args": 0,
+      "sample": "\\CMEtallint_0^1\\CMEbody{\\CMEfrac{t}{1+t^2}}\\dif t",
+      "web": "@glyph"
+    },
+    "CMEbody": {
+      "module": "calculus",
+      "label": "居中并加圆括号的被积式",
+      "args": 1,
+      "sample": "\\CMEbody{\\CMEfrac{a}{b}}",
+      "web": "\\left(#1\\right)"
     },
     "CMEvec": {
       "module": "algebra",

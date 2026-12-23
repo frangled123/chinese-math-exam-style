@@ -10,18 +10,22 @@
 | 讲义与试卷共用数学记号 | [讲义样张](previews/handout.pdf) · [数学符号印样](previews/symbols.pdf) |
 | 立体图的视角与遮挡 | [22° 俯角圆锥](previews/cone.svg) · [一条棱局部被挡的台阶体](previews/occlusion.svg) |
 
-## v0.3.0 升级
+## v0.4.0 升级
 
-[四页分科印样](previews/subjects.pdf) · [70 条命令与示例](skills/chinese-math-exam-style/references/commands.md) · [AI 语义判断](skills/chinese-math-exam-style/references/semantic-checks.md)
+[两页运算符印样](previews/operators.pdf) · [可编辑源稿](skills/chinese-math-exam-style/assets/examples/operators.tex) · [字号、上下限与无穷大](skills/chinese-math-exam-style/references/operators.md)
 
-`cme-math` 统一加载 `cme-symbols`、`cme-geometry`、`cme-calculus`、`cme-algebra` 和 `cme-probability`。也可以按学科单独使用。`\CMEpartial` 表示直立偏导，`\partial` 保留原生边界符号。支持圆弧、分块虚线、矩阵转置、常用分布和专用讲义环境。展示公式的多重积分默认下置积分域。请完整更新样式目录。
+繁分数按 100%、88%、80% 分层。大型运算符在角标内使用当前字体的普通角标字号。闭合积分短记号放右下，长条件放正下。有方向的无穷大写明正负，原题特殊约定优先。
+
+[四页分科印样](previews/subjects.pdf) · [75 条命令与示例](skills/chinese-math-exam-style/references/commands.md) · [AI 语义判断](skills/chinese-math-exam-style/references/semantic-checks.md)
+
+`cme-math` 统一加载 `cme-symbols`、`cme-geometry`、`cme-calculus`、`cme-algebra` 和 `cme-probability`。也可以按学科单独使用。`\CMEpartial` 表示直立偏导，`\partial` 保留原生边界符号。支持圆弧、分块虚线、矩阵转置、常用分布和专用讲义环境。展示公式的普通多重积分默认下置积分域。请完整更新样式目录。
 
 
 LuaLaTeX 统一编译所有示例。新文档类 `cmeexam` 使用 `ctexart` 和 `exam-zh-choices`，纸张、栏距和数学符号分别设置。标准数学命令保持原有含义。旧稿请先读[迁移说明](skills/chinese-math-exam-style/references/migration.md)，也可继续下载 [v0.1.0](https://github.com/frangled123/chinese-math-exam-style/releases/tag/v0.1.0)。
 
 ## 安装与调用
 
-下载并解压技能 ZIP，将得到的 `chinese-math-exam-style` 文件夹放入 Codex 的用户技能目录，通常为 `~/.codex/skills/`。从仓库安装时，复制 `skills/chinese-math-exam-style` 即可。使用其他能读取本地文件的 AI 时，可让它先读解压目录中的 `SKILL.md`，再给它自己的题稿。[下载 v0.3.0 技能包](https://github.com/frangled123/chinese-math-exam-style/releases/download/v0.3.0/chinese-math-exam-style-v0.3.0.zip)
+下载并解压技能 ZIP，将得到的 `chinese-math-exam-style` 文件夹放入 Codex 的用户技能目录，通常为 `~/.codex/skills/`。从仓库安装时，复制 `skills/chinese-math-exam-style` 即可。使用其他能读取本地文件的 AI 时，可让它先读解压目录中的 `SKILL.md`，再给它自己的题稿。[下载 v0.4.0 技能包](https://github.com/frangled123/chinese-math-exam-style/releases/download/v0.4.0/chinese-math-exam-style-v0.4.0.zip)
 
 在任意项目里新开 Codex 会话，可以直接输入下面的请求。
 
@@ -40,7 +44,7 @@ python3 "$SKILL/scripts/build.py" samples 我的试排
 python3 "$SKILL/scripts/check.py" 我的试排/out
 ```
 
-`我的试排` 中是可编辑稿件。`out` 中有试卷、解答、答题卡、讲义、符号印样、分科印样六份 PDF，`out/figures` 中有八幅图各自的 PDF 与 SVG。也可将 `SKILL` 指向解压所得的技能目录。已有自己的题稿和配图时，可逐份编译。
+`我的试排` 中是可编辑稿件。`out` 中有试卷、解答、答题卡、讲义、符号印样、分科印样、运算符印样七份 PDF，`out/figures` 中有八幅图各自的 PDF 与 SVG。也可将 `SKILL` 指向解压所得的技能目录。已有自己的题稿和配图时，可逐份编译。
 
 ```sh
 python3 "$SKILL/scripts/build.py" tex 几何图.tex --svg -o 成品/图

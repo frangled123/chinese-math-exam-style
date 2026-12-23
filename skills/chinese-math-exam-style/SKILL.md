@@ -8,12 +8,14 @@ license: MIT
 
 按用户提供的题面、题型和目的选择入口。所有路径均相对此技能目录。新稿保存在用户的项目中，编译脚本会从所在技能目录加载样式与三维模块。
 
-**v0.3.0 全部使用 LuaLaTeX。保留 LaTeX 标准命令的含义与字形。**
+**v0.4.0 全部使用 LuaLaTeX。保留 LaTeX 标准命令的含义与字形。**
 
 - 概率分布、渐近等价和普通关系写 `\sim`。几何相似必须写 `\CMEsim`，几何全等写 `\CMEcong`，几何斜平行写 `\CMEparallel`。适用于题干、小问、选项、答案、解析、表格及图内标记。
 - 直立积分写 `\CMEint`，微分写 `\dif`。闭合曲线、闭合曲面及带圈三重积分分别写 `\CMEoint`、`\CMEoiint`、`\CMEoiiint`。只有原式带闭合含义才加圈，保留方向、积分域和上下限。斜线不等号直接写 `\leqslant`、`\geqslant`。禁止用宏重定义标准符号来套用考试样式。
 - 先判断原稿的数学语义。普通 LaTeX 中的 `\sim` 不自动改写。已确认使用 v0.1.0 的旧稿按[迁移说明](references/migration.md)处理。上下文不足时保留原稿，标明需要核对的题号。
 
+- 行内大运算符默认局部展示。繁分数用 `\CMEfrac`，含大运算符的角标随普通角标缩放。闭合积分的短边界在右下，长条件放正下。先读[大小、位置与无穷方向](references/operators.md)，参照[可编辑印样](assets/examples/operators.tex)排版。
+- 新稿所有有方向的无穷大写 `+\infty` 或 `-\infty`，含数列、级数、连乘和集合。原题约定优先，范数、复无穷远点等无方向记号保留。禁止全局替换。行内复杂自然指数可酌用 `\exp`，保留幂式合规。
 - 偏导写 `\CMEpartial`，边界保留 `\partial`。增量写 `\CMEDelta`，普通变量或判别式保留原义。矩阵可写 `\CMEmat{A}`，向量写 `\CMEvec{\alpha}`。只加粗数学对象，转置用无衬线正体 T。
 - 开始前读[通用规范](references/general-math.md)和[AI 语义与校验](references/semantic-checks.md)。严格区分必须、推荐、可选和模板四类规则。清晰等效的标准写法允许保留。
 - 按材料选读[几何](references/geometry-notation.md)、[微积分](references/calculus.md)、[线性代数](references/linear-algebra.md)、[概率统计](references/probability.md)、[试卷与讲义](references/layout.md)。[命令手册](references/commands.md)与 `assets/commands.json` 列出全部输入示例。原始学科约定与题意优先。

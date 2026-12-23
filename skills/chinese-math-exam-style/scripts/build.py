@@ -14,7 +14,7 @@ import tempfile
 SKILL = Path(__file__).resolve().parents[1]
 EXAMPLES = SKILL / "assets" / "examples"
 FIGURES = ("plane", "function", "option-a", "option-b", "option-c", "option-d", "cone", "occlusion")
-DOCUMENTS = ("exam", "solutions", "handout", "symbols", "answersheet", "subjects")
+DOCUMENTS = ("exam", "solutions", "handout", "symbols", "answersheet", "subjects", "operators")
 ENGINES = ("lualatex",)
 MAGIC = re.compile(r"^\s*%\s*!TeX\s+(?:TS-)?program\s*=\s*(xelatex|lualatex)\s*$", re.I | re.M)
 
@@ -140,7 +140,7 @@ def build_samples(project, output):
         for result in sorted(stage.rglob("*")):
             if result.is_file():
                 publish_file(result, output / result.relative_to(stage))
-    print(f"试卷、解答、答题卡、讲义、符号印样和分科印样：{output}\n单图 PDF 与 SVG：{output / 'figures'}")
+    print(f"试卷、解答、答题卡、讲义、符号印样、分科印样和运算符印样：{output}\n单图 PDF 与 SVG：{output / 'figures'}")
 
 
 def main():

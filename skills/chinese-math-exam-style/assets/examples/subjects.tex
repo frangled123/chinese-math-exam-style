@@ -6,7 +6,7 @@
 \newcommand{\topic}[2]{\par\vspace{3mm}{\large\bfseries\color{cmeink}#1}\quad
   {\small\color{cmehaze}#2}\par\smallskip}
 \newcommand{\plate}[3]{\noindent{\sffamily\bfseries\color{cmeink}CME\enspace / \enspace #1}%
-  \hfill{\small\color{cmehaze}数学排版印样\quad v0.3.0}\par
+  \hfill{\small\color{cmehaze}数学排版印样\quad v0.4.0}\par
   \vspace{3mm}{\Huge\bfseries #2\par}\vspace{2mm}%
   {\color{cmehaze}#3\par}\vspace{2mm}{\color{cmeink}\hrule height.7pt}\par}
 \newcommand{\cmetableheight}{\renewcommand{\arraystretch}{1.65}}
@@ -65,7 +65,7 @@
  \frac{\CMEpartial^2 f}{\CMEpartial x\,\CMEpartial y}\qquad
  \CMEabs{\CMEjacobian{x,y}{u,v}}
 \]
-\topic{02\quad 两种积分域位置}{原生积分保持原样。多重积分的展示公式默认将区域放在下方。}
+\topic{02\quad 两种积分域位置}{原生积分保持原样。普通多重积分下置区域，闭合积分短记号放右下。}
 \[
  \int_a^b\quad\iint_D\quad\iiint_\Omega\qquad
  \oint_L\quad\oiint_\Sigma\quad\oiiint_V
@@ -92,7 +92,7 @@ $\CMEoint_L\quad\CMEoiint_\Sigma\quad\CMEoiiint_V\qquad
 \topic{04\quad 极限与变换}{箭头、带说明的等号和外积。}
 \[
  \CMEpunctured{x_0},\quad \CMEdiam D,\quad
- \varliminf_{n\to\infty} a_n\leqslant\varlimsup_{n\to\infty}a_n,
+ \varliminf_{n\to+\infty} a_n\leqslant\varlimsup_{n\to+\infty}a_n,
  \qquad \dif x\wedge\dif y=-\dif y\wedge\dif x
 \]
 \[
